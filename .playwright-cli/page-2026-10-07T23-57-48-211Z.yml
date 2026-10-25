@@ -1,0 +1,1118 @@
+- generic [ref=e3]:
+  - generic [ref=e4]: Walk-in chairs currently open for tattoos & piercings. Call (463) 328-3180 for wait times.
+  - banner [ref=e7]:
+    - generic [ref=e9]:
+      - link "IK INKSTINCT INDY 8305 US 31 S · Tattoo & Piercing" [ref=e10] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e11]: IK
+        - generic [ref=e14]:
+          - generic [ref=e15]:
+            - text: INKSTINCT
+            - generic [ref=e16]: INDY
+          - generic [ref=e17]: 8305 US 31 S · Tattoo & Piercing
+      - navigation [ref=e18]:
+        - link "Work" [ref=e19] [cursor=pointer]:
+          - /url: "#work"
+        - link "Artists" [ref=e20] [cursor=pointer]:
+          - /url: "#artists"
+        - link "Find Artist" [ref=e21] [cursor=pointer]:
+          - /url: "#match"
+        - link "Services" [ref=e22] [cursor=pointer]:
+          - /url: "#services"
+        - link "Piercings" [ref=e23] [cursor=pointer]:
+          - /url: "#piercings"
+        - link "Aftercare" [ref=e24] [cursor=pointer]:
+          - /url: "#aftercare"
+        - link "Reviews" [ref=e25] [cursor=pointer]:
+          - /url: "#reviews"
+        - link "Location" [ref=e26] [cursor=pointer]:
+          - /url: "#location"
+        - button "AI Concierge" [ref=e27]
+      - generic [ref=e32]:
+        - button "Ambience" [ref=e33]
+        - generic [ref=e39]: Walk-Ins Welcome Today · 2 Chairs Open
+        - link "Call Inkstinct Tattoo at (463) 328-3180" [ref=e42] [cursor=pointer]:
+          - /url: tel:4633283180
+          - generic [ref=e45]: (463) 328-3180
+        - button "Request Tattoo" [ref=e46]
+        - button "Studio Owner Demo Mode" [ref=e50]
+  - main [ref=e53]:
+    - generic [ref=e54]:
+      - img "Inkstinct Tattoo Studio Indianapolis Artist Crafting Custom Tattoo" [ref=e56]
+      - generic: INKSTINCT
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - generic [ref=e62]: ESTABLISHED SOUTH INDIANAPOLIS STUDIO
+          - generic [ref=e63]: ·
+          - generic [ref=e64]: 4.6★ GOOGLE VERIFIED
+        - heading [level=1] [ref=e65]:
+          - text: YOUR IDEA. YOUR SKIN.
+          - generic [ref=e66]: YOUR STORY.
+        - paragraph [ref=e68]: Custom tattoos, precision body piercings, and walk-ins on the south side of Indianapolis. Crafted in a relaxed, hygienic art sanctuary.
+        - generic [ref=e70]:
+          - button "Explore Artists" [ref=e71]
+          - button "Request a Tattoo" [ref=e75]
+          - button "Walk In Today" [ref=e78]
+        - button "Unsure about your concept? Try INKSTINCT Idea Assist AI" [ref=e84]
+        - generic [ref=e89]:
+          - generic [ref=e94]:
+            - generic [ref=e95]: Studio Location
+            - text: 8305 US 31 S · Indianapolis, IN
+          - generic [ref=e100]:
+            - generic [ref=e101]: Studio Hours
+            - text: "Tue – Sat: 12 PM – 8 PM"
+          - generic [ref=e104]:
+            - generic [ref=e105]: Walk-In Status
+            - text: Walk-Ins Welcome Today · 2 Chairs Open
+    - generic [ref=e106]:
+      - generic [ref=e108]:
+        - generic [ref=e109]:
+          - generic [ref=e110]: CUSTOM TATTOOS
+          - generic [ref=e112]: /
+        - generic [ref=e113]:
+          - generic [ref=e114]: PIERCINGS
+          - generic [ref=e116]: /
+        - generic [ref=e117]:
+          - generic [ref=e118]: WALK-INS WELCOME
+          - generic [ref=e120]: /
+        - generic [ref=e121]:
+          - generic [ref=e122]: INDIANAPOLIS
+          - generic [ref=e124]: /
+        - generic [ref=e125]:
+          - generic [ref=e126]: ESTABLISHED LOCAL STUDIO
+          - generic [ref=e128]: /
+        - generic [ref=e129]:
+          - generic [ref=e130]: HOSPITAL-GRADE AUTOCLAVE
+          - generic [ref=e132]: /
+        - generic [ref=e133]:
+          - generic [ref=e134]: 100% DISPOSABLE CARTRIDGES
+          - generic [ref=e136]: /
+        - generic [ref=e137]:
+          - generic [ref=e138]: PRIVATE DESIGN CONCIERGE
+          - generic [ref=e140]: /
+        - generic [ref=e141]:
+          - generic [ref=e142]: CUSTOM TATTOOS
+          - generic [ref=e144]: /
+        - generic [ref=e145]:
+          - generic [ref=e146]: PIERCINGS
+          - generic [ref=e148]: /
+        - generic [ref=e149]:
+          - generic [ref=e150]: WALK-INS WELCOME
+          - generic [ref=e152]: /
+        - generic [ref=e153]:
+          - generic [ref=e154]: INDIANAPOLIS
+          - generic [ref=e156]: /
+        - generic [ref=e157]:
+          - generic [ref=e158]: ESTABLISHED LOCAL STUDIO
+          - generic [ref=e160]: /
+        - generic [ref=e161]:
+          - generic [ref=e162]: HOSPITAL-GRADE AUTOCLAVE
+          - generic [ref=e164]: /
+        - generic [ref=e165]:
+          - generic [ref=e166]: 100% DISPOSABLE CARTRIDGES
+          - generic [ref=e168]: /
+        - generic [ref=e169]:
+          - generic [ref=e170]: PRIVATE DESIGN CONCIERGE
+          - generic [ref=e172]: /
+      - generic [ref=e173]:
+        - generic [ref=e174]:
+          - generic [ref=e186]: 4.6 Stars
+          - generic [ref=e187]: from 200+ Google Reviews
+          - generic [ref=e188]: Live Verified Directory Data
+        - generic [ref=e189]:
+          - generic [ref=e190]: Strict Health & Sanitation Standards
+          - generic [ref=e194]: South Indianapolis Studio
+    - generic [ref=e198]:
+      - generic [ref=e199]:
+        - generic [ref=e200]:
+          - generic [ref=e201]: Curated Showcase · Masterworks
+          - heading "Flagship Custom Studio Works" [level=2] [ref=e206]
+          - paragraph [ref=e207]: Drag or scroll horizontally through recent large-scale and fine-line executions.
+        - generic [ref=e208]:
+          - button "Scroll gallery left" [ref=e209]
+          - button "Scroll gallery right" [ref=e212]
+      - generic [ref=e215]:
+        - generic [ref=e216] [cursor=pointer]:
+          - img "Mythic Chronos & Roman Marble" [ref=e217]
+          - generic [ref=e219]:
+            - generic [ref=e220]: Black & Grey
+            - generic [ref=e221]: Black & Grey
+          - generic [ref=e222]:
+            - generic [ref=e223]:
+              - generic [ref=e224]: By Dre / Andre
+              - generic [ref=e225]: ·
+              - generic [ref=e226]: Outer Forearm & Wrist
+            - heading "Mythic Chronos & Roman Marble" [level=3] [ref=e227]
+            - generic [ref=e228]:
+              - generic [ref=e229]: Inspect Piece
+              - generic [ref=e234]: →
+        - generic [ref=e235] [cursor=pointer]:
+          - img "Surrealist Raven & Bleeding Flora" [ref=e236]
+          - generic [ref=e238]:
+            - generic [ref=e239]: Black & Grey
+            - generic [ref=e240]: Black & Grey
+          - generic [ref=e241]:
+            - generic [ref=e242]:
+              - generic [ref=e243]: By Dre / Andre
+              - generic [ref=e244]: ·
+              - generic [ref=e245]: Upper Arm / Shoulder Cap
+            - heading "Surrealist Raven & Bleeding Flora" [level=3] [ref=e246]
+            - generic [ref=e247]:
+              - generic [ref=e248]: Inspect Piece
+              - generic [ref=e253]: →
+        - generic [ref=e254] [cursor=pointer]:
+          - img "Constellation & Micro Wildflowers" [ref=e255]
+          - generic [ref=e257]:
+            - generic [ref=e258]: Fine Line
+            - generic [ref=e259]: Black & Grey
+          - generic [ref=e260]:
+            - generic [ref=e261]:
+              - generic [ref=e262]: By Haley
+              - generic [ref=e263]: ·
+              - generic [ref=e264]: Inner Forearm
+            - heading "Constellation & Micro Wildflowers" [level=3] [ref=e265]
+            - generic [ref=e266]:
+              - generic [ref=e267]: Inspect Piece
+              - generic [ref=e272]: →
+        - generic [ref=e273] [cursor=pointer]:
+          - img "Japanese Oni & Peony Mask" [ref=e274]
+          - generic [ref=e276]:
+            - generic [ref=e277]: Color
+            - generic [ref=e278]: Full Color
+          - generic [ref=e279]:
+            - generic [ref=e280]:
+              - generic [ref=e281]: By Carlos
+              - generic [ref=e282]: ·
+              - generic [ref=e283]: Thigh / Leg Sleeve
+            - heading "Japanese Oni & Peony Mask" [level=3] [ref=e284]
+            - generic [ref=e285]:
+              - generic [ref=e286]: Inspect Piece
+              - generic [ref=e291]: →
+        - generic [ref=e292] [cursor=pointer]:
+          - img "South Indy Panther & Dagger" [ref=e293]
+          - generic [ref=e295]:
+            - generic [ref=e296]: Traditional
+            - generic [ref=e297]: Full Color
+          - generic [ref=e298]:
+            - generic [ref=e299]:
+              - generic [ref=e300]: By Cheeto / Cheetoh
+              - generic [ref=e301]: ·
+              - generic [ref=e302]: Bicep
+            - heading "South Indy Panther & Dagger" [level=3] [ref=e303]
+            - generic [ref=e304]:
+              - generic [ref=e305]: Inspect Piece
+              - generic [ref=e310]: →
+        - generic [ref=e311] [cursor=pointer]:
+          - img "Custom Chicano Calligraphy Script" [ref=e312]
+          - generic [ref=e314]:
+            - generic [ref=e315]: Lettering
+            - generic [ref=e316]: Black & Grey
+          - generic [ref=e317]:
+            - generic [ref=e318]:
+              - generic [ref=e319]: By Damian
+              - generic [ref=e320]: ·
+              - generic [ref=e321]: Chest / Collarbone Arch
+            - heading "Custom Chicano Calligraphy Script" [level=3] [ref=e322]
+            - generic [ref=e323]:
+              - generic [ref=e324]: Inspect Piece
+              - generic [ref=e329]: →
+        - generic [ref=e330]:
+          - generic [ref=e331]:
+            - text: Start Your Project
+            - heading "Have A Custom Concept In Mind?" [level=3] [ref=e332]
+            - paragraph [ref=e333]: Every tattoo at INKSTINCT is hand-drawn to fit your personal contours and aesthetic.
+          - button "Request Tattoo Consult" [ref=e334]
+    - generic [ref=e336]:
+      - generic [ref=e337]:
+        - generic [ref=e338]: Digital Studio Archive
+        - heading "Featured Portfolio" [level=2] [ref=e341]
+        - paragraph [ref=e342]: Every tattoo represents an intimate collaboration between collector and artist. Explore our custom executions, fine line micro-details, and precision body piercings.
+      - generic [ref=e343]:
+        - textbox "Search via natural language (e.g. 'black and grey forearm', 'fine line floral', 'dagger')..." [ref=e345]
+        - generic [ref=e346]:
+          - generic [ref=e347]: "Try queries:"
+          - button "\"realism forearm\"" [ref=e351]
+          - button "\"fine line floral\"" [ref=e352]
+          - button "\"panther dagger\"" [ref=e353]
+          - button "\"chicano script\"" [ref=e354]
+          - button "\"septum\"" [ref=e355]
+      - generic [ref=e357]:
+        - button "All" [ref=e358]
+        - button "Black & Grey" [ref=e359]
+        - button "Color" [ref=e360]
+        - button "Fine Line" [ref=e361]
+        - button "Traditional" [ref=e362]
+        - button "Lettering" [ref=e363]
+        - button "Portrait" [ref=e364]
+        - button "Cover-Up" [ref=e365]
+        - button "Piercing" [ref=e366]
+      - generic [ref=e367]:
+        - generic [ref=e368] [cursor=pointer]:
+          - img "Mythic Chronos & Roman Marble - Black & Grey Tattoo by Dre / Andre at Inkstinct Tattoo Indianapolis" [ref=e369]
+          - generic [ref=e371]:
+            - generic [ref=e372]: Black & Grey
+            - generic [ref=e373]: Outer Forearm & Wrist
+          - generic [ref=e374]:
+            - paragraph [ref=e375]: "Artist: Dre / Andre"
+            - heading "Mythic Chronos & Roman Marble" [level=3] [ref=e376]
+            - generic [ref=e377]:
+              - generic [ref=e378]: View Work
+              - generic [ref=e383]: →
+        - generic [ref=e384] [cursor=pointer]:
+          - img "Surrealist Raven & Bleeding Flora - Black & Grey Tattoo by Dre / Andre at Inkstinct Tattoo Indianapolis" [ref=e385]
+          - generic [ref=e387]:
+            - generic [ref=e388]: Black & Grey
+            - generic [ref=e389]: Upper Arm / Shoulder Cap
+          - generic [ref=e390]:
+            - paragraph [ref=e391]: "Artist: Dre / Andre"
+            - heading "Surrealist Raven & Bleeding Flora" [level=3] [ref=e392]
+            - generic [ref=e393]:
+              - generic [ref=e394]: View Work
+              - generic [ref=e399]: →
+        - generic [ref=e400] [cursor=pointer]:
+          - img "Constellation & Micro Wildflowers - Fine Line Tattoo by Haley at Inkstinct Tattoo Indianapolis" [ref=e401]
+          - generic [ref=e403]:
+            - generic [ref=e404]: Fine Line
+            - generic [ref=e405]: Inner Forearm
+          - generic [ref=e406]:
+            - paragraph [ref=e407]: "Artist: Haley"
+            - heading "Constellation & Micro Wildflowers" [level=3] [ref=e408]
+            - generic [ref=e409]:
+              - generic [ref=e410]: View Work
+              - generic [ref=e415]: →
+        - generic [ref=e416] [cursor=pointer]:
+          - img "Japanese Oni & Peony Mask - Color Tattoo by Carlos at Inkstinct Tattoo Indianapolis" [ref=e417]
+          - generic [ref=e419]:
+            - generic [ref=e420]: Color
+            - generic [ref=e421]: Thigh / Leg Sleeve
+          - generic [ref=e422]:
+            - paragraph [ref=e423]: "Artist: Carlos"
+            - heading "Japanese Oni & Peony Mask" [level=3] [ref=e424]
+            - generic [ref=e425]:
+              - generic [ref=e426]: View Work
+              - generic [ref=e431]: →
+        - generic [ref=e432] [cursor=pointer]:
+          - img "South Indy Panther & Dagger - Traditional Tattoo by Cheeto / Cheetoh at Inkstinct Tattoo Indianapolis" [ref=e433]
+          - generic [ref=e435]:
+            - generic [ref=e436]: Traditional
+            - generic [ref=e437]: Bicep
+          - generic [ref=e438]:
+            - paragraph [ref=e439]: "Artist: Cheeto / Cheetoh"
+            - heading "South Indy Panther & Dagger" [level=3] [ref=e440]
+            - generic [ref=e441]:
+              - generic [ref=e442]: View Work
+              - generic [ref=e447]: →
+        - generic [ref=e448] [cursor=pointer]:
+          - img "Custom Chicano Calligraphy Script - Lettering Tattoo by Damian at Inkstinct Tattoo Indianapolis" [ref=e449]
+          - generic [ref=e451]:
+            - generic [ref=e452]: Lettering
+            - generic [ref=e453]: Chest / Collarbone Arch
+          - generic [ref=e454]:
+            - paragraph [ref=e455]: "Artist: Damian"
+            - heading "Custom Chicano Calligraphy Script" [level=3] [ref=e456]
+            - generic [ref=e457]:
+              - generic [ref=e458]: View Work
+              - generic [ref=e463]: →
+        - generic [ref=e464] [cursor=pointer]:
+          - img "Cinematic Noir Memorial Portrait - Portrait Tattoo by Dre / Andre at Inkstinct Tattoo Indianapolis" [ref=e465]
+          - generic [ref=e467]:
+            - generic [ref=e468]: Portrait
+            - generic [ref=e469]: Outer Calf
+          - generic [ref=e470]:
+            - paragraph [ref=e471]: "Artist: Dre / Andre"
+            - heading "Cinematic Noir Memorial Portrait" [level=3] [ref=e472]
+            - generic [ref=e473]:
+              - generic [ref=e474]: View Work
+              - generic [ref=e479]: →
+        - generic [ref=e480] [cursor=pointer]:
+          - img "Geometric Memento & Serpent - Fine Line Tattoo by Haley at Inkstinct Tattoo Indianapolis" [ref=e481]
+          - generic [ref=e483]:
+            - generic [ref=e484]: Fine Line
+            - generic [ref=e485]: Back of Arm / Tricep
+          - generic [ref=e486]:
+            - paragraph [ref=e487]: "Artist: Haley"
+            - heading "Geometric Memento & Serpent" [level=3] [ref=e488]
+            - generic [ref=e489]:
+              - generic [ref=e490]: View Work
+              - generic [ref=e495]: →
+        - generic [ref=e496] [cursor=pointer]:
+          - img "Dark Peony & Crow Metamorphosis - Cover-Up Tattoo by Carlos at Inkstinct Tattoo Indianapolis" [ref=e497]
+          - generic [ref=e499]:
+            - generic [ref=e500]: Cover-Up
+            - generic [ref=e501]: Upper Shoulder / Shoulder Blade
+          - generic [ref=e502]:
+            - paragraph [ref=e503]: "Artist: Carlos"
+            - heading "Dark Peony & Crow Metamorphosis" [level=3] [ref=e504]
+            - generic [ref=e505]:
+              - generic [ref=e506]: View Work
+              - generic [ref=e511]: →
+        - generic [ref=e512] [cursor=pointer]:
+          - img "Curated Titanium Septum & Nostril Duo - Piercing Tattoo by Haley at Inkstinct Tattoo Indianapolis" [ref=e513]
+          - generic [ref=e515]:
+            - generic [ref=e516]: Piercing
+            - generic [ref=e517]: Facial / Nose
+          - generic [ref=e518]:
+            - paragraph [ref=e519]: "Artist: Haley"
+            - heading "Curated Titanium Septum & Nostril Duo" [level=3] [ref=e520]
+            - generic [ref=e521]:
+              - generic [ref=e522]: View Work
+              - generic [ref=e527]: →
+        - generic [ref=e528] [cursor=pointer]:
+          - img "Curated Triple Helix & Conch Gold Suite - Piercing Tattoo by Haley at Inkstinct Tattoo Indianapolis" [ref=e529]
+          - generic [ref=e531]:
+            - generic [ref=e532]: Piercing
+            - generic [ref=e533]: Ear Cartilage
+          - generic [ref=e534]:
+            - paragraph [ref=e535]: "Artist: Haley"
+            - heading "Curated Triple Helix & Conch Gold Suite" [level=3] [ref=e536]
+            - generic [ref=e537]:
+              - generic [ref=e538]: View Work
+              - generic [ref=e543]: →
+        - generic [ref=e544] [cursor=pointer]:
+          - img "Ceremonial Dagger & Serpent Bloom - Color Tattoo by Carlos at Inkstinct Tattoo Indianapolis" [ref=e545]
+          - generic [ref=e547]:
+            - generic [ref=e548]: Color
+            - generic [ref=e549]: Forearm / Flexor
+          - generic [ref=e550]:
+            - paragraph [ref=e551]: "Artist: Carlos"
+            - heading "Ceremonial Dagger & Serpent Bloom" [level=3] [ref=e552]
+            - generic [ref=e553]:
+              - generic [ref=e554]: View Work
+              - generic [ref=e559]: →
+      - paragraph [ref=e561]: Design taxonomy and reference portfolio curated for demonstration. Live studio portfolio integrates with official artist Instagram feeds and owner-uploaded media assets.
+    - generic [ref=e563]:
+      - generic [ref=e564]:
+        - generic [ref=e565]: Studio Resident Craftsmen
+        - heading "Meet The Artists" [level=2] [ref=e568]
+        - paragraph [ref=e569]: From intricate single-needle fine lines to monumentally scaled black & grey realism, each practitioner brings dedicated expertise and an ego-free, collaborative approach.
+        - generic [ref=e573]:
+          - generic [ref=e574]: "Roster Verification Protocol:"
+          - text: Names below reflect artists frequently highlighted in public Google reviews. In adherence to studio policy, individual resident status is displayed with demo identifiers (ARTIST 01 – 05) until confirmed by ownership.
+      - generic [ref=e575]:
+        - generic [ref=e576]:
+          - generic [ref=e577]:
+            - generic [ref=e578]:
+              - img "Dre / Andre - Tattoo Artist at Inkstinct Tattoo" [ref=e579]
+              - generic [ref=e581]:
+                - generic [ref=e582]: ARTIST 01
+                - generic [ref=e583]: Open for Consultations
+              - generic [ref=e584]:
+                - generic [ref=e585]: Senior Tattoo Artist
+                - heading "Dre / Andre" [level=3] [ref=e586]
+            - generic [ref=e587]:
+              - paragraph [ref=e588]: Renowned in local Indianapolis reviews for high-contrast black & grey realism, depth, and patient, collaborative consultation sessions. Specializes in translating personal stories into enduring monumental sleeve art.
+              - generic [ref=e589]:
+                - generic [ref=e590]: Specialties
+                - generic [ref=e591]:
+                  - generic [ref=e592]: Black & Grey Realism
+                  - generic [ref=e593]: Dark Surrealism
+                  - generic [ref=e594]: Large Scale Sleeves
+                  - generic [ref=e595]: Portraits
+              - generic [ref=e596]:
+                - generic [ref=e597]: 9+ Years Inking
+                - generic [ref=e602]: Tue, Wed, Thu, Fri, Sat
+              - link "@inkstinct_dre_indy" [ref=e610] [cursor=pointer]:
+                - /url: https://instagram.com
+          - button "Consult with Dre" [ref=e612]
+        - generic [ref=e616]:
+          - generic [ref=e617]:
+            - generic [ref=e618]:
+              - img "Carlos - Tattoo Artist at Inkstinct Tattoo" [ref=e619]
+              - generic [ref=e621]:
+                - generic [ref=e622]: ARTIST 02
+                - generic [ref=e623]: Open for Consultations
+              - generic [ref=e624]:
+                - generic [ref=e625]: Custom Tattoo Artist
+                - heading "Carlos" [level=3] [ref=e626]
+            - generic [ref=e627]:
+              - paragraph [ref=e628]: Celebrated for vivid ink saturation and bold, clean lines that hold up for decades. Expert in transforming older, unwanted pieces into breathtaking illustrative cover-ups.
+              - generic [ref=e629]:
+                - generic [ref=e630]: Specialties
+                - generic [ref=e631]:
+                  - generic [ref=e632]: Color Neo-Traditional
+                  - generic [ref=e633]: Illustrative Botanicals
+                  - generic [ref=e634]: Japanese Influences
+                  - generic [ref=e635]: Cover-Ups
+              - generic [ref=e636]:
+                - generic [ref=e637]: 7+ Years Inking
+                - generic [ref=e642]: Wed, Thu, Fri, Sat, Sun
+              - link "@carlos_inkstinct" [ref=e650] [cursor=pointer]:
+                - /url: https://instagram.com
+          - button "Consult with Carlos" [ref=e652]
+        - generic [ref=e656]:
+          - generic [ref=e657]:
+            - generic [ref=e658]:
+              - img "Damian - Tattoo Artist at Inkstinct Tattoo" [ref=e659]
+              - generic [ref=e661]:
+                - generic [ref=e662]: ARTIST 03
+                - generic [ref=e663]: Walk-Ins Welcome
+              - generic [ref=e664]:
+                - generic [ref=e665]: Tattoo Specialist
+                - heading "Damian" [level=3] [ref=e666]
+            - generic [ref=e667]:
+              - paragraph [ref=e668]: Precision-first artist focused on custom gothic and calligraphic typography, razor-sharp geometric sacred geometry, and modern fine-line blackwork.
+              - generic [ref=e669]:
+                - generic [ref=e670]: Specialties
+                - generic [ref=e671]:
+                  - generic [ref=e672]: Dark Lettering & Script
+                  - generic [ref=e673]: Geometric Blackwork
+                  - generic [ref=e674]: Fine Line
+                  - generic [ref=e675]: Micro-Detail
+              - generic [ref=e676]:
+                - generic [ref=e677]: 6+ Years Inking
+                - generic [ref=e682]: Tue, Thu, Fri, Sat
+              - link "@damian_ink_indy" [ref=e690] [cursor=pointer]:
+                - /url: https://instagram.com
+          - button "Consult with Damian" [ref=e692]
+        - generic [ref=e696]:
+          - generic [ref=e697]:
+            - generic [ref=e698]:
+              - img "Haley - Tattoo Artist at Inkstinct Tattoo" [ref=e699]
+              - generic [ref=e701]:
+                - generic [ref=e702]: ARTIST 04
+                - generic [ref=e703]: Open for Consultations
+              - generic [ref=e704]:
+                - generic [ref=e705]: Fine Line & Piercing Specialist
+                - heading "Haley" [level=3] [ref=e706]
+            - generic [ref=e707]:
+              - paragraph [ref=e708]: Specializing in delicate, needle-fine botanical compositions, animal portraits, and anatomical body piercings with medical-grade titanium and 14k gold jewelry styling.
+              - generic [ref=e709]:
+                - generic [ref=e710]: Specialties
+                - generic [ref=e711]:
+                  - generic [ref=e712]: Fine Line Botanicals
+                  - generic [ref=e713]: Micro-Realism
+                  - generic [ref=e714]: Curated Ear Piercing
+                  - generic [ref=e715]: Single Needle
+              - generic [ref=e716]:
+                - generic [ref=e717]: 5+ Years Inking
+                - generic [ref=e722]: Mon, Wed, Fri, Sat
+              - link "@haley_inkstinct_studio" [ref=e730] [cursor=pointer]:
+                - /url: https://instagram.com
+          - button "Consult with Haley" [ref=e732]
+        - generic [ref=e736]:
+          - generic [ref=e737]:
+            - generic [ref=e738]:
+              - img "Cheeto / Cheetoh - Tattoo Artist at Inkstinct Tattoo" [ref=e739]
+              - generic [ref=e741]:
+                - generic [ref=e742]: ARTIST 05
+                - generic [ref=e743]: Walk-Ins Welcome
+              - generic [ref=e744]:
+                - generic [ref=e745]: Traditional & Flash Master
+                - heading "Cheeto / Cheetoh" [level=3] [ref=e746]
+            - generic [ref=e747]:
+              - paragraph [ref=e748]: The South Indy shop favorite for lightning-fast walk-ins, heavy black outlines, timeless American traditional iconography, and conversational, lighthearted chair-side demeanor.
+              - generic [ref=e749]:
+                - generic [ref=e750]: Specialties
+                - generic [ref=e751]:
+                  - generic [ref=e752]: American Traditional
+                  - generic [ref=e753]: Bold Color Flash
+                  - generic [ref=e754]: Same-Day Walk-Ins
+                  - generic [ref=e755]: Pop Culture Tattoos
+              - generic [ref=e756]:
+                - generic [ref=e757]: 8+ Years Inking
+                - generic [ref=e762]: Tue, Wed, Fri, Sat, Sun
+              - link "@cheeto_tattoos_indy" [ref=e770] [cursor=pointer]:
+                - /url: https://instagram.com
+          - button "Consult with Cheeto" [ref=e772]
+    - generic [ref=e778]:
+      - generic [ref=e779]: Interactive Matchmaking Engine
+      - heading "Find Your Ideal Artist" [level=2] [ref=e784]
+      - paragraph [ref=e785]: Tell us what you are thinking and we will point you in the right direction. Match with resident artists specializing in your desired style.
+      - generic [ref=e786]:
+        - generic [ref=e787]:
+          - generic [ref=e788]: 01. What aesthetic style speaks to you?
+          - generic [ref=e789]:
+            - button "Black & Grey Realism Sculptures, portraits, shadows & rich wash" [ref=e790]:
+              - generic [ref=e791]: Black & Grey Realism
+              - paragraph [ref=e793]: Sculptures, portraits, shadows & rich wash
+            - button "Color Neo-Traditional Saturated tones, florals, bold animals" [ref=e794]:
+              - generic [ref=e795]: Color Neo-Traditional
+              - paragraph [ref=e797]: Saturated tones, florals, bold animals
+            - button "Fine Line / Botanicals Single-needle delicacy, micro-detail, flora" [ref=e798]:
+              - generic [ref=e799]: Fine Line / Botanicals
+              - paragraph [ref=e801]: Single-needle delicacy, micro-detail, flora
+            - button "Dark Lettering & Script Custom gothic, chicano lettering, geometry" [ref=e802]:
+              - generic [ref=e803]: Dark Lettering & Script
+              - paragraph [ref=e805]: Custom gothic, chicano lettering, geometry
+            - button "American Traditional Bold lines, iconic flash, panther, daggers" [ref=e806]:
+              - generic [ref=e807]: American Traditional
+              - paragraph [ref=e809]: Bold lines, iconic flash, panther, daggers
+            - button "Cover-Up / Transformation Masterfully concealing older ink" [ref=e810]:
+              - generic [ref=e811]: Cover-Up / Transformation
+              - paragraph [ref=e813]: Masterfully concealing older ink
+            - button "Body Piercing Curated ear suites, titanium, facial piercings" [ref=e814]:
+              - generic [ref=e815]: Body Piercing
+              - paragraph [ref=e817]: Curated ear suites, titanium, facial piercings
+            - button "Not Sure Yet Open consultation to explore possibilities" [ref=e818]:
+              - generic [ref=e819]: Not Sure Yet
+              - paragraph [ref=e821]: Open consultation to explore possibilities
+        - generic [ref=e822]:
+          - generic [ref=e823]: 02. Preferred Body Placement?
+          - generic [ref=e824]:
+            - button "Forearm / Arm Sleeve" [ref=e825]
+            - button "Leg / Thigh / Calf" [ref=e826]
+            - button "Back / Shoulder" [ref=e827]
+            - button "Chest / Ribs" [ref=e828]
+            - button "Hand / Micro Placement" [ref=e829]
+            - button "Facial / Ear Cartilage" [ref=e830]
+        - generic [ref=e831]:
+          - generic [ref=e832]: 03. Color or Black & Grey?
+          - generic [ref=e833]:
+            - button "Black & Grey Exclusively" [ref=e834]
+            - button "Rich Vibrant Color" [ref=e835]
+            - button "Minimalist / Fine Line" [ref=e836]
+            - button "Unsure" [ref=e837]
+        - generic [ref=e838]:
+          - generic [ref=e839]: Please choose an aesthetic above
+          - button "Reveal Matched Artist" [disabled] [ref=e840]
+    - generic [ref=e845]:
+      - generic [ref=e846]:
+        - generic [ref=e847]: Studio Offerings
+        - heading "Craftsmanship & Services" [level=2] [ref=e850]
+        - paragraph [ref=e851]: Every procedure is conducted within hospital-grade sanitary environments with strict autoclave compliance and single-use sterile consumables.
+      - generic [ref=e852]:
+        - generic [ref=e853]:
+          - generic [ref=e854]:
+            - generic [ref=e859]:
+              - generic [ref=e860]: 01 / Flagship Discipline
+              - heading "Custom Tattoos" [level=3] [ref=e861]
+            - paragraph [ref=e862]: From intimate single-needle fine line memories to monumental multi-session sleeves and full back compositions. We collaborate closely on anatomy, longevity, and personalized visual narrative.
+            - list [ref=e863]:
+              - listitem [ref=e864]:
+                - generic [ref=e866]: Free Initial Design Consultation
+              - listitem [ref=e867]:
+                - generic [ref=e869]: Custom Hand-Drawn Anatomical Stencils
+              - listitem [ref=e870]:
+                - generic [ref=e872]: Expert Cover-Up & Re-Work Capabilities
+          - button "Start Your Tattoo" [ref=e874]
+        - generic [ref=e878]:
+          - generic [ref=e879]:
+            - generic [ref=e883]:
+              - generic [ref=e884]: 02 / Sterile Body Art
+              - heading "Body Piercings" [level=3] [ref=e885]
+            - paragraph [ref=e886]: Precision needle body piercing performed in a serene, private procedure room. Customer feedback praises our nose, septum, navel, helix, tragus, and curated ear cartilage work with medical-grade jewelry.
+            - list [ref=e887]:
+              - listitem [ref=e888]:
+                - generic [ref=e890]: ASTM F-136 Implant-Grade Titanium Jewelry
+              - listitem [ref=e891]:
+                - generic [ref=e893]: Single-Use Sterile Tri-Bevel Needles
+              - listitem [ref=e894]:
+                - generic [ref=e896]: Comprehensive Phased Healing Protocols
+          - button "Ask About Piercings" [ref=e898]
+        - generic [ref=e902]:
+          - generic [ref=e903]:
+            - generic [ref=e908]:
+              - generic [ref=e909]: 03 / Spontaneous Ink
+              - heading "Walk-Ins Welcome" [level=3] [ref=e910]
+            - paragraph [ref=e911]: No appointment? No problem. We welcome spontaneous clients daily subject to current artist chair availability. Perfect for flash designs, quotes, personal symbols, or same-day piercings.
+            - list [ref=e912]:
+              - listitem [ref=e913]:
+                - generic [ref=e915]: Daily First-Come First-Served Openings
+              - listitem [ref=e916]:
+                - generic [ref=e918]: Extensive Flash Sheet Books on Site
+              - listitem [ref=e919]:
+                - generic [ref=e921]: Friendly, Non-Intimidating Shop Culture
+          - button "Call Before You Come" [ref=e923]
+    - generic [ref=e928]:
+      - generic [ref=e929]:
+        - generic [ref=e930]: Process & Transparency
+        - heading "How It Works" [level=2] [ref=e933]
+        - paragraph [ref=e934]: We de-mystify the custom tattoo experience. No confusing jargon, no pretension — just a refined 4-step path from your raw concept to permanent art.
+      - generic [ref=e938]:
+        - generic [ref=e939] [cursor=pointer]:
+          - generic [ref=e940]:
+            - generic [ref=e941]: "01"
+            - generic [ref=e947]:
+              - generic [ref=e948]: Inspiration & Vision
+              - heading "SHARE YOUR IDEA" [level=3] [ref=e949]
+            - paragraph [ref=e950]: Use our online consultation intake or AI Idea Assist to describe your tattoo concept. Upload 1 to 4 reference images, indicate approximate size, and select your preferred placement.
+          - generic [ref=e951]:
+            - generic [ref=e952]: "Key Milestone:"
+            - text: Structured Project Brief & Intake Record
+        - generic [ref=e953] [cursor=pointer]:
+          - generic [ref=e954]:
+            - generic [ref=e955]: "02"
+            - generic [ref=e963]:
+              - generic [ref=e964]: Style Alignment
+              - heading "MATCH WITH AN ARTIST" [level=3] [ref=e965]
+            - paragraph [ref=e966]: Choose your desired artist directly or let our studio coordinator recommend the resident specialist whose signature hand best aligns with your aesthetic and technique.
+          - generic [ref=e967]:
+            - generic [ref=e968]: "Key Milestone:"
+            - text: Artist Review & Timeline Confirmation
+        - generic [ref=e969] [cursor=pointer]:
+          - generic [ref=e970]:
+            - generic [ref=e971]: "03"
+            - generic [ref=e976]:
+              - generic [ref=e977]: Anatomy & Strategy
+              - heading "PRIVATE CONSULTATION" [level=3] [ref=e978]
+            - paragraph [ref=e979]: Meet via text, call, or private studio walkthrough. Review anatomical flow, finalize size dimensions, discuss preparation, and secure your session date with a deposit.
+          - generic [ref=e980]:
+            - generic [ref=e981]: "Key Milestone:"
+            - text: Custom Anatomical Stencil & Sizing Mockup
+        - generic [ref=e982] [cursor=pointer]:
+          - generic [ref=e983]:
+            - generic [ref=e984]: "04"
+            - generic [ref=e989]:
+              - generic [ref=e990]: The Studio Session
+              - heading "GET INKED & HEAL" [level=3] [ref=e991]
+            - paragraph [ref=e992]: Arrive at our South Indy studio, relax in our private leather suites, review the final hand-drawn stencil on your skin, and commence your session with premium aftercare support.
+          - generic [ref=e993]:
+            - generic [ref=e994]: "Key Milestone:"
+            - text: Medical-Grade Wrap & 3-Stage Aftercare Kit
+    - generic [ref=e996]:
+      - generic [ref=e997]:
+        - generic [ref=e998]: Sterile Body Piercing Sanctuary
+        - heading "Precision Piercings & Fine Jewelry" [level=2] [ref=e1002]
+        - paragraph [ref=e1003]: Separate from our tattoo stations, our dedicated piercing suite offers a tranquil, hygienic environment engineered around needle precision and body-safe hypoallergenic metallurgy.
+      - generic [ref=e1004]:
+        - generic [ref=e1005]:
+          - generic [ref=e1006]:
+            - generic [ref=e1012]:
+              - heading "Hypoallergenic Jewelry Only" [level=3] [ref=e1013]
+              - text: Zero Mystery Metals or Coated Nickel
+            - paragraph [ref=e1014]: Initial piercings are strictly fitted with internally threaded or threadless implant-grade titanium (ASTM F-136) or solid 14k gold. This ensures bio-compatibility, prevents allergic contact dermatitis, and promotes swift, irritation-free tissue healing.
+            - generic [ref=e1015]:
+              - generic [ref=e1016]: Autoclave Sterilized In Front Of You
+              - generic [ref=e1020]: Single-Use Tri-Bevel Surgical Needles (Zero Guns)
+              - generic [ref=e1024]: Gentle Anatomical Mapping & Angle Verification
+              - generic [ref=e1028]: Complimentary Healing Check-Ups & Downsizing
+            - button "Ask About A Piercing" [ref=e1033]
+          - generic [ref=e1037]:
+            - generic [ref=e1038]: "Indiana Piercing Age Policies:"
+            - paragraph [ref=e1039]: Ages 18+ require valid government ID. Minors require parent or legal guardian presence, matching documentation (birth certificate & state photo IDs) in compliance with Indiana code.
+        - generic [ref=e1040]:
+          - generic [ref=e1041]:
+            - generic [ref=e1042]:
+              - heading "Piercing Offerings" [level=3] [ref=e1043]
+              - paragraph [ref=e1044]: Walk-ins welcomed daily or schedule a priority chair
+            - generic [ref=e1045]: Walk-Ins Welcome
+          - generic [ref=e1046]:
+            - generic [ref=e1047]:
+              - generic [ref=e1048]:
+                - heading "Nostril / High Nostril" [level=4] [ref=e1049]
+                - generic [ref=e1050]: "Fitted With: ASTM F-136 Titanium Flat-Back"
+              - generic [ref=e1051]:
+                - generic [ref=e1052]:
+                  - generic [ref=e1053]: "Est. Heal Time:"
+                  - text: 2–4 months
+                - button "Inquire" [ref=e1054]
+            - generic [ref=e1055]:
+              - generic [ref=e1056]:
+                - heading "Septum" [level=4] [ref=e1057]
+                - generic [ref=e1058]: "Fitted With: Circular Barbell or Seam Ring"
+              - generic [ref=e1059]:
+                - generic [ref=e1060]:
+                  - generic [ref=e1061]: "Est. Heal Time:"
+                  - text: 6–8 weeks
+                - button "Inquire" [ref=e1062]
+            - generic [ref=e1063]:
+              - generic [ref=e1064]:
+                - heading "Earlobe (Single or Pair)" [level=4] [ref=e1065]
+                - generic [ref=e1066]: "Fitted With: Threadless Studs / Titanium"
+              - generic [ref=e1067]:
+                - generic [ref=e1068]:
+                  - generic [ref=e1069]: "Est. Heal Time:"
+                  - text: 6–8 weeks
+                - button "Inquire" [ref=e1070]
+            - generic [ref=e1071]:
+              - generic [ref=e1072]:
+                - heading "Helix / Forward Helix" [level=4] [ref=e1073]
+                - generic [ref=e1074]: "Fitted With: Labret Post with Bezel Opal"
+              - generic [ref=e1075]:
+                - generic [ref=e1076]:
+                  - generic [ref=e1077]: "Est. Heal Time:"
+                  - text: 3–6 months
+                - button "Inquire" [ref=e1078]
+            - generic [ref=e1079]:
+              - generic [ref=e1080]:
+                - heading "Tragus / Conch" [level=4] [ref=e1081]
+                - generic [ref=e1082]: "Fitted With: Implant-Grade Labret"
+              - generic [ref=e1083]:
+                - generic [ref=e1084]:
+                  - generic [ref=e1085]: "Est. Heal Time:"
+                  - text: 3–6 months
+                - button "Inquire" [ref=e1086]
+            - generic [ref=e1087]:
+              - generic [ref=e1088]:
+                - heading "Navel (Belly Button)" [level=4] [ref=e1089]
+                - generic [ref=e1090]: "Fitted With: Curved Titanium Navel Barbell"
+              - generic [ref=e1091]:
+                - generic [ref=e1092]:
+                  - generic [ref=e1093]: "Est. Heal Time:"
+                  - text: 4–6 months
+                - button "Inquire" [ref=e1094]
+            - generic [ref=e1095]:
+              - generic [ref=e1096]:
+                - heading "Industrial / Specialty" [level=4] [ref=e1097]
+                - generic [ref=e1098]: "Fitted With: Custom Bent Titanium Bar"
+              - generic [ref=e1099]:
+                - generic [ref=e1100]:
+                  - generic [ref=e1101]: "Est. Heal Time:"
+                  - text: 6–9 months
+                - button "Inquire" [ref=e1102]
+    - generic [ref=e1104]:
+      - generic [ref=e1105]:
+        - generic [ref=e1106]:
+          - generic [ref=e1107]: Longevity & Healing Protocol
+          - heading "Aftercare Hub" [level=2] [ref=e1111]
+          - paragraph [ref=e1112]: Your artist craft is 50% of the piece — your aftercare diligence is the other 50%. Follow our structured healing phases to protect your ink and tissue integrity.
+        - generic [ref=e1113]:
+          - generic [ref=e1114]:
+            - button "Tattoo Care" [ref=e1115]
+            - button "Piercing Care" [ref=e1116]
+          - button "Print Official Aftercare Instructions" [ref=e1117]
+      - generic [ref=e1122]:
+        - generic [ref=e1123]:
+          - generic [ref=e1124]:
+            - generic [ref=e1125]: Phase 01 · Days 1 to 3
+            - heading "Initial Wrap & First Wash" [level=3] [ref=e1126]
+            - paragraph [ref=e1127]: Keep your protective film (Saniderm) on for 24–48 hours unless fluid breaks the seal. When removing, gently peel under warm running water. Wash with lukewarm water and liquid unscented antibacterial soap (Dial Gold). Pat dry with a clean paper towel.
+            - generic [ref=e1128]: "Tip: Never re-wrap unless specifically advised by your artist."
+          - generic [ref=e1129]:
+            - generic [ref=e1130]: Phase 02 · Days 4 to 14
+            - heading "Peeling & Hydration" [level=3] [ref=e1131]
+            - paragraph [ref=e1132]: Your tattoo will begin to flake like a sunburn. Apply a microscopic layer of fragrance-free white lotion (Aquaphor or Lubriderm) 2–3 times daily. Do not over-saturate or suffocate the skin.
+            - generic [ref=e1133]: "Crucial: Do not pick or scratch flaking skin — let it shed naturally."
+          - generic [ref=e1134]:
+            - generic [ref=e1135]: Phase 03 · Weeks 3 & Beyond
+            - heading "Sun Protection & Settling" [level=3] [ref=e1136]
+            - paragraph [ref=e1137]: "The deep dermis settles over 4–6 weeks. Ultraviolet sunlight is the #1 cause of ink fading. Apply SPF 50+ mineral sunscreen whenever exposed to sunlight to keep lines crisp and colors radiant for decades."
+            - generic [ref=e1138]: Inkstinct offers touch-ups within 90 days of healed work.
+        - generic [ref=e1139]:
+          - generic [ref=e1140]:
+            - heading "What You MUST Do:" [level=4] [ref=e1141]
+            - list [ref=e1144]:
+              - listitem [ref=e1145]: • Wash hands thoroughly before touching your healing tattoo
+              - listitem [ref=e1146]: • Wear loose, breathable cotton clothing over the area
+              - listitem [ref=e1147]: • Stay hydrated and drink plenty of water
+              - listitem [ref=e1148]: • Use fresh paper towels to gently pat dry (never bath towels)
+          - generic [ref=e1149]:
+            - heading "What You MUST NEVER Do:" [level=4] [ref=e1150]
+            - list [ref=e1154]:
+              - listitem [ref=e1155]: • NO swimming pools, hot tubs, baths, or lakes for 3 weeks
+              - listitem [ref=e1156]: • NO direct sunbathing or tanning beds during healing
+              - listitem [ref=e1157]: • NO heavy gym equipment rubbing against fresh ink
+              - listitem [ref=e1158]: • NO heavy ointments like Vaseline or Neosporin
+    - generic [ref=e1160]:
+      - generic [ref=e1161]:
+        - generic [ref=e1162]:
+          - generic [ref=e1163]: Limited Release Art
+          - heading "Available Flash Drops" [level=2] [ref=e1167]
+          - paragraph [ref=e1168]: Original hand-drawn concepts by resident artists available for immediate booking. Claim a piece before the design is archived.
+        - generic [ref=e1169]: Tattooed only once or in strictly limited editions
+      - generic [ref=e1174]:
+        - generic [ref=e1175]:
+          - generic [ref=e1176]:
+            - generic [ref=e1177]:
+              - img "The Stygian Ritual Dagger" [ref=e1178]
+              - generic [ref=e1180]: Available
+              - generic [ref=e1181]:
+                - generic [ref=e1182]: "Artist: Dre / Andre"
+                - heading "The Stygian Ritual Dagger" [level=3] [ref=e1183]
+            - generic [ref=e1184]:
+              - generic [ref=e1185]:
+                - generic [ref=e1186]: "Style:"
+                - generic [ref=e1187]: Dark Blackwork & Stipple
+              - generic [ref=e1188]:
+                - generic [ref=e1189]: "Placement:"
+                - generic [ref=e1190]: Outer Forearm, Shin, or Tricep
+              - generic [ref=e1191]:
+                - generic [ref=e1192]: "Size:"
+                - generic [ref=e1193]: 6 to 8 inches
+          - button "Claim / Inquire Flash" [ref=e1195]
+        - generic [ref=e1199]:
+          - generic [ref=e1200]:
+            - generic [ref=e1201]:
+              - img "Midnight Luna Moth & Thistle" [ref=e1202]
+              - generic [ref=e1204]: Available
+              - generic [ref=e1205]:
+                - generic [ref=e1206]: "Artist: Haley"
+                - heading "Midnight Luna Moth & Thistle" [level=3] [ref=e1207]
+            - generic [ref=e1208]:
+              - generic [ref=e1209]:
+                - generic [ref=e1210]: "Style:"
+                - generic [ref=e1211]: Fine Line & Dotwork
+              - generic [ref=e1212]:
+                - generic [ref=e1213]: "Placement:"
+                - generic [ref=e1214]: Sternum, Ribs, or Upper Spine
+              - generic [ref=e1215]:
+                - generic [ref=e1216]: "Size:"
+                - generic [ref=e1217]: 4 to 6 inches
+          - button "Claim / Inquire Flash" [ref=e1219]
+        - generic [ref=e1223]:
+          - generic [ref=e1224]:
+            - generic [ref=e1225]:
+              - img "Indy Crimson Panther Head" [ref=e1226]
+              - generic [ref=e1228]: Available
+              - generic [ref=e1229]:
+                - generic [ref=e1230]: "Artist: Cheeto / Cheetoh"
+                - heading "Indy Crimson Panther Head" [level=3] [ref=e1231]
+            - generic [ref=e1232]:
+              - generic [ref=e1233]:
+                - generic [ref=e1234]: "Style:"
+                - generic [ref=e1235]: American Traditional
+              - generic [ref=e1236]:
+                - generic [ref=e1237]: "Placement:"
+                - generic [ref=e1238]: Bicep, Calf, or Shoulder Cap
+              - generic [ref=e1239]:
+                - generic [ref=e1240]: "Size:"
+                - generic [ref=e1241]: 5 to 7 inches
+          - button "Claim / Inquire Flash" [ref=e1243]
+        - generic [ref=e1247]:
+          - generic [ref=e1248]:
+            - generic [ref=e1249]:
+              - img "Sacred Serpent & Chrysanthemum" [ref=e1250]
+              - generic [ref=e1252]: Available
+              - generic [ref=e1253]:
+                - generic [ref=e1254]: "Artist: Carlos"
+                - heading "Sacred Serpent & Chrysanthemum" [level=3] [ref=e1255]
+            - generic [ref=e1256]:
+              - generic [ref=e1257]:
+                - generic [ref=e1258]: "Style:"
+                - generic [ref=e1259]: Neo-Traditional Illustrative
+              - generic [ref=e1260]:
+                - generic [ref=e1261]: "Placement:"
+                - generic [ref=e1262]: Forearm, Thigh, or Back of Arm
+              - generic [ref=e1263]:
+                - generic [ref=e1264]: "Size:"
+                - generic [ref=e1265]: 7 to 9 inches
+          - button "Claim / Inquire Flash" [ref=e1267]
+    - generic [ref=e1272]:
+      - generic [ref=e1273]:
+        - generic [ref=e1274]: South Indianapolis Sanctuary
+        - heading "A Shop That Feels Like A Studio, Not A Factory." [level=2] [ref=e1279]
+        - paragraph [ref=e1280]: Forget sterile commercial chains and intimidating biker storefronts. INKSTINCT was founded as an intimate, welcoming fine-art haven where conversation flows easily and every piece of equipment meets hospital-grade sterility.
+      - generic [ref=e1281]:
+        - generic [ref=e1282]:
+          - img "Inkstinct Tattoo Artist Station and Studio Atmosphere" [ref=e1283]
+          - generic [ref=e1285]:
+            - generic [ref=e1286]: The Environment
+            - heading "Private Hydraulic Client Lounges" [level=3] [ref=e1287]
+            - paragraph [ref=e1288]: Ergonomic memory-foam seating designed for long sessions, climate controlled with curated ambient audio.
+        - generic [ref=e1289]:
+          - generic [ref=e1290]:
+            - img "Autoclave and Sterilization Equipment at Inkstinct Tattoo" [ref=e1291]
+            - generic [ref=e1293]:
+              - generic [ref=e1294]: Equipment
+              - heading "Precision Rotary Machines & Pure Carbon Inks" [level=4] [ref=e1295]
+          - generic [ref=e1296]:
+            - img "Gallery Wall Art at Inkstinct Studio" [ref=e1297]
+            - generic [ref=e1299]:
+              - generic [ref=e1300]: Art Culture
+              - heading "Original Flash Sheets & Gallery Walls" [level=4] [ref=e1301]
+      - generic [ref=e1302]:
+        - generic [ref=e1303]:
+          - heading "Welcoming & Ego-Free" [level=4] [ref=e1306]
+          - paragraph [ref=e1307]: First-timers and seasoned collectors are treated with identical warmth, patience, and attentiveness.
+        - generic [ref=e1308]:
+          - heading "Clinical Sterility" [level=4] [ref=e1311]
+          - paragraph [ref=e1312]: Autoclave spore-tested monthly. All needles and barrier films are single-use and unsealed in your presence.
+        - generic [ref=e1313]:
+          - heading "Custom Hand-Drawn" [level=4] [ref=e1317]
+          - paragraph [ref=e1318]: Zero cookie-cutter internet copies. Every custom design is drawn to harmonize with your body anatomy.
+        - generic [ref=e1319]:
+          - heading "Relaxed Conversation" [level=4] [ref=e1323]
+          - paragraph [ref=e1324]: Good music, thoughtful conversation, and a calm chair-side presence to ease any session anxieties.
+    - generic [ref=e1326]:
+      - generic [ref=e1327]:
+        - generic [ref=e1328]:
+          - generic [ref=e1329]: Collector Testimonials
+          - heading "Words From The Chair" [level=2] [ref=e1332]
+          - paragraph [ref=e1333]: Authentic customer feedback sourced directly from Google Business Profile directory records.
+        - generic [ref=e1334]:
+          - generic [ref=e1335]: 214+ Verified Google Reviews
+          - generic [ref=e1348]:
+            - text: "4.6"
+            - generic [ref=e1349]: / 5.0
+      - generic [ref=e1350]:
+        - button "ALL" [ref=e1351]
+        - button "CUSTOM TATTOO" [ref=e1352]
+        - button "PIERCING" [ref=e1353]
+        - button "FIRST TATTOO" [ref=e1354]
+        - button "WALK-IN" [ref=e1355]
+        - button "RETURNING CUSTOMER" [ref=e1356]
+      - generic [ref=e1357]:
+        - generic [ref=e1358]:
+          - generic [ref=e1359]:
+            - generic [ref=e1360]: CUSTOM TATTOO
+            - paragraph [ref=e1378]: "\"Cleanest shop on the south side of Indy, hands down. Dre took my chaotic reference images and drafted a custom half-sleeve that blew me away. He was patient with placement tweaks and the studio vibe was completely relaxed. No rockstar egos here.\""
+          - generic [ref=e1379]:
+            - generic [ref=e1380]:
+              - generic [ref=e1381]: Marcus Vance
+              - generic [ref=e1386]: "Artist: Dre / Andre"
+            - generic [ref=e1387]: 2 months ago
+        - generic [ref=e1388]:
+          - generic [ref=e1389]:
+            - generic [ref=e1390]: PIERCING
+            - paragraph [ref=e1408]: "\"Walked in on a Saturday for a double nostril and septum check. The piercer walked me through sterile packaging, sanitized everything in front of me, and gave the clearest aftercare instructions I have ever received. Healing has been 100% painless.\""
+          - generic [ref=e1409]:
+            - generic [ref=e1410]:
+              - generic [ref=e1411]: Sierra Thompson
+              - generic [ref=e1416]: "Artist: Haley"
+            - generic [ref=e1417]: 3 weeks ago
+        - generic [ref=e1418]:
+          - generic [ref=e1419]:
+            - generic [ref=e1420]: FIRST TATTOO
+            - paragraph [ref=e1438]: "\"Was terrified for my first piece. The guys at Inkstinct made me feel like family the second I walked in the door. They talked me through needle speed, let me take breathers whenever needed, and the fine lines are laser straight.\""
+          - generic [ref=e1439]:
+            - generic [ref=e1440]:
+              - generic [ref=e1441]: Devon K.
+              - generic [ref=e1446]: "Artist: Carlos"
+            - generic [ref=e1447]: 1 month ago
+        - generic [ref=e1448]:
+          - generic [ref=e1449]:
+            - generic [ref=e1450]: WALK-IN
+            - paragraph [ref=e1468]: "\"Cheeto hooked us up with spontaneous walk-in flash on Friday night. Super fast, friendly conversation, and the colors healed so bright. It is refreshing to find a studio that actually treats walk-in customers with genuine respect.\""
+          - generic [ref=e1469]:
+            - generic [ref=e1470]:
+              - generic [ref=e1471]: Jessica L.
+              - generic [ref=e1476]: "Artist: Cheeto"
+            - generic [ref=e1477]: 4 months ago
+        - generic [ref=e1478]:
+          - generic [ref=e1479]:
+            - generic [ref=e1480]: RETURNING CUSTOMER
+            - paragraph [ref=e1498]: "\"I have been coming to Inkstinct for 3 years now. The studio feels like a private art gallery where real craftsmen work. Fair pricing, immaculate cleanliness, and artists who care about your skin for the long haul.\""
+          - generic [ref=e1499]:
+            - generic [ref=e1500]:
+              - generic [ref=e1501]: Tyler R.
+              - generic [ref=e1506]: "Artist: Dre & Staff"
+            - generic [ref=e1507]: 5 months ago
+      - link "Read More Google Reviews" [ref=e1509] [cursor=pointer]:
+        - /url: https://google.com/maps/search/?api=1&query=INKSTINCT+TATTOO+Indianapolis+8305+US+31+S
+    - generic [ref=e1516]:
+      - generic [ref=e1517]:
+        - generic [ref=e1518]: Clarity & Studio Policies
+        - heading "Frequently Asked Questions" [level=2] [ref=e1523]
+        - paragraph [ref=e1524]: Everything you need to know about booking, walk-in availability, pricing structures, and sanitary protocols at our South Indianapolis studio.
+      - generic [ref=e1525]:
+        - generic [ref=e1526]:
+          - button "Do you accept walk-ins?" [expanded] [ref=e1527]
+          - generic [ref=e1532]:
+            - paragraph [ref=e1533]: Yes! Walk-ins are welcomed daily for both tattoos and piercings, subject to artist chair availability. We announce daily walk-in openings on our live indicator and Instagram. For large-scale custom pieces or specific artist preferences, we strongly recommend submitting a consultation request first or calling ahead at (463) 328-3180.
+            - generic [ref=e1534]: "Category: Booking & Walk-Ins"
+        - generic [ref=e1535]:
+          - button "How do I book a custom tattoo consultation?" [expanded] [ref=e1536]
+          - generic [ref=e1541]:
+            - paragraph [ref=e1542]: Simply use our online Consultation Intake system on this site or use our AI Tattoo Concierge to formulate your project brief. Share your concept, placement, approximate dimensions, and inspiration images. We will review your project, match you with the ideal artist, and contact you via your preferred communication method (text, phone, or email) to schedule your private design session.
+            - generic [ref=e1543]: "Category: Booking & Walk-Ins"
+        - button "How much does a tattoo cost?" [ref=e1545]
+        - button "Do I need a deposit to book an appointment?" [ref=e1551]
+        - button "Can I bring my own reference images?" [ref=e1557]
+        - button "Do you specialize in cover-ups and re-works?" [ref=e1563]
+        - button "What is the age requirement for tattoos and piercings in Indiana?" [ref=e1569]
+        - button "How should I prepare for my tattoo appointment?" [ref=e1575]
+        - button "How do touch-ups work?" [ref=e1581]
+        - button "What piercing services and jewelry metals do you use?" [ref=e1587]
+        - button "What forms of payment are accepted at INKSTINCT?" [ref=e1593]
+    - generic [ref=e1600]:
+      - generic [ref=e1601]:
+        - generic [ref=e1602]:
+          - generic [ref=e1603]: South Indianapolis Destination
+          - heading "Visit The Studio" [level=2] [ref=e1608]
+          - paragraph [ref=e1609]: Conveniently located along US 31 South in Indianapolis, with ample private parking and easy highway access.
+        - generic [ref=e1610]:
+          - generic [ref=e1615]:
+            - generic [ref=e1616]: "Physical Address:"
+            - generic [ref=e1617]: INKSTINCT TATTOO
+            - text: 8305 US 31 S, Indianapolis, IN 46227
+          - generic [ref=e1621]:
+            - generic [ref=e1622]: "Direct Studio Phone:"
+            - link "(463) 328-3180" [ref=e1623] [cursor=pointer]:
+              - /url: tel:4633283180
+          - generic [ref=e1628]:
+            - generic [ref=e1629]: "Operating Hours:"
+            - generic [ref=e1630]:
+              - generic [ref=e1631]:
+                - generic [ref=e1632]: "Tuesday – Saturday:"
+                - generic [ref=e1633]: 12:00 PM – 8:00 PM
+              - generic [ref=e1634]:
+                - generic [ref=e1635]: "Sunday – Monday:"
+                - generic [ref=e1636]: Walk-Ins & Appointments
+            - generic [ref=e1637]: "*Hours confirmed with shop management. Holiday hours announced on Instagram."
+        - generic [ref=e1638]:
+          - generic [ref=e1639]: Walk-Ins Welcome Today · 2 Chairs Open
+          - generic [ref=e1642]: Updated Today
+        - generic [ref=e1643]:
+          - link "Get Directions" [ref=e1644] [cursor=pointer]:
+            - /url: https://maps.google.com/?q=8305+US+31+S+Indianapolis+IN+46227
+          - link "Call Shop" [ref=e1648] [cursor=pointer]:
+            - /url: tel:4633283180
+      - generic [ref=e1653]:
+        - generic [ref=e1654]:
+          - img [ref=e1655]:
+            - generic [ref=e1658]: US 31 SOUTH (INDY)
+            - generic [ref=e1659]: SOUTHPORT / GREENWOOD
+          - generic [ref=e1662]:
+            - heading "INKSTINCT TATTOO" [level=4] [ref=e1667]
+            - paragraph [ref=e1668]: 8305 US 31 S, Indianapolis
+            - link "Open in Google Maps" [ref=e1669] [cursor=pointer]:
+              - /url: https://maps.google.com/?q=8305+US+31+S+Indianapolis+IN+46227
+          - generic [ref=e1675]: "LAT: 39.6468° N · LONG: 86.1311° W"
+        - generic [ref=e1676]:
+          - generic [ref=e1677]: Free Client Parking in Front & Rear
+          - button "Schedule Consultation" [ref=e1678]
+  - contentinfo [ref=e1682]:
+    - generic [ref=e1683]:
+      - generic [ref=e1684]:
+        - generic [ref=e1685]:
+          - generic [ref=e1686]:
+            - generic [ref=e1687]: IK
+            - generic [ref=e1688]: INKSTINCT TATTOO
+          - paragraph [ref=e1689]: South Indianapolis premier destination for custom tattoo art, fine line precision, and sterile body piercings. Founded on the principle of treating body art as enduring craft in an ego-free, welcoming atmosphere.
+          - generic [ref=e1690]:
+            - generic [ref=e1691]: 8305 US 31 S, Indianapolis, IN 46227
+            - link "(463) 328-3180" [ref=e1699] [cursor=pointer]:
+              - /url: tel:4633283180
+        - generic [ref=e1700]:
+          - generic [ref=e1701]: Navigation
+          - list [ref=e1702]:
+            - listitem [ref=e1703]:
+              - link "Featured Portfolio" [ref=e1704] [cursor=pointer]:
+                - /url: "#work"
+            - listitem [ref=e1705]:
+              - link "Resident Artists" [ref=e1706] [cursor=pointer]:
+                - /url: "#artists"
+            - listitem [ref=e1707]:
+              - link "Matchmaking Wizard" [ref=e1708] [cursor=pointer]:
+                - /url: "#match"
+            - listitem [ref=e1709]:
+              - link "Studio Services" [ref=e1710] [cursor=pointer]:
+                - /url: "#services"
+            - listitem [ref=e1711]:
+              - link "Piercing Sanctuary" [ref=e1712] [cursor=pointer]:
+                - /url: "#piercings"
+            - listitem [ref=e1713]:
+              - link "Aftercare Hub" [ref=e1714] [cursor=pointer]:
+                - /url: "#aftercare"
+        - generic [ref=e1715]:
+          - generic [ref=e1716]: Indianapolis Specialty Areas
+          - list [ref=e1717]:
+            - listitem [ref=e1718]:
+              - link "Tattoo Shop Indianapolis" [ref=e1719] [cursor=pointer]:
+                - /url: "#work"
+            - listitem [ref=e1720]:
+              - link "Custom Tattoos South Indy" [ref=e1721] [cursor=pointer]:
+                - /url: "#services"
+            - listitem [ref=e1722]:
+              - link "Body Piercing Indianapolis" [ref=e1723] [cursor=pointer]:
+                - /url: "#piercings"
+            - listitem [ref=e1724]:
+              - link "Walk-In Tattoos Indy" [ref=e1725] [cursor=pointer]:
+                - /url: "#location"
+            - listitem [ref=e1726]:
+              - link "Black & Grey Realism Studio" [ref=e1727] [cursor=pointer]:
+                - /url: "#work"
+            - listitem [ref=e1728]:
+              - link "Tattoo Cover-Up Specialists" [ref=e1729] [cursor=pointer]:
+                - /url: "#services"
+        - generic [ref=e1730]:
+          - generic [ref=e1731]: Hours of Operation
+          - generic [ref=e1732]:
+            - generic [ref=e1733]: "Tue – Sat: 12:00 PM – 8:00 PM"
+            - generic [ref=e1734]: "Sun – Mon: Walk-Ins & Appts"
+          - generic [ref=e1735]: Indiana Health Dept. Compliant
+      - generic [ref=e1740]:
+        - paragraph [ref=e1741]: © 2026 INKSTINCT TATTOO. All rights reserved. 8305 US 31 S, Indianapolis, IN.
+        - generic [ref=e1742]:
+          - generic [ref=e1743]: Demo Architecture & Prototype
+          - button "Back to Top" [ref=e1744]

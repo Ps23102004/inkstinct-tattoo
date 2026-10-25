@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>INKSTINCT TATTOO | Indianapolis Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0B0B'/><path d='M30 25 L50 75 L70 25 M50 35 L50 85' stroke='%23F1EDE5' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><circle cx='50' cy='20' r='5' fill='%23A82424'/></svg>">
+<title>INKSTINCT TATTOO</title>
+
+<!-- Fonts from Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tailwind Play CDN (pinned version from allowlist) -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<!-- Lucide Icons UMD from cdnjs allowlist -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+
+<!-- Canvas Confetti from cdnjs allowlist -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          studio: {
+            black: '#0B0B0B',
+            dark: '#121212',
+            surface: '#171717',
+            card: '#1C1C1C',
+            bone: '#F1EDE5',
+            'bone-dim': '#D6D1C7',
+            muted: '#8E8A84',
+            graphite: '#2A2A2A',
+            red: '#A82424',
+            'red-hover': '#C42B2B',
+          }
+        },
+        fontFamily: {
+          display: ['Syne', 'sans-serif'],
+          editorial: ['Cormorant Garamond', 'Georgia', 'serif'],
+          sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --bg: #0B0B0B;
+    --fg: #F1EDE5;
+    --card: #141414;
+    --card-hover: #1C1C1C;
+    --border: rgba(241, 237, 229, 0.12);
+    --border-hover: rgba(241, 237, 229, 0.25);
+    --accent: #A82424;
+    --accent-glow: rgba(168, 36, 36, 0.35);
+    --muted: #8E8A84;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--fg);
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0B0B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A2A;
+    border-radius: 3px;
+  }
+
+  .film-grain {
+    background-image: radial-gradient(rgba(241, 237, 229, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in-up {
+    animation: fadeInSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .animate-marquee {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<div id="app" class="min-h-screen bg-[#0B0B0B] text-[#F1EDE5] flex flex-col font-sans selection:bg-[#A82424] selection:text-[#F1EDE5]">
+
+  <!-- Top Announcement Bar -->
+  <aside id="announcement-bar" class="bg-[#181818] border-b border-[#F1EDE5]/10 text-center py-2 px-4 text-[11px] font-mono text-[#D6D1C7] flex items-center justify-center gap-2" aria-label="Studio Announcement">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#A82424] animate-pulse"></span>
+    <span id="announcement-text">Walk-in chairs currently open for tattoos & piercings. Call (463) 328-3180 for immediate availability.</span>
+  </aside>
+
+  <!-- Sticky Header Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0B0B0B]/90 backdrop-blur-md border-b border-[#F1EDE5]/10 py-3.5 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="group flex items-center gap-3">
+        <div class="w-9 h-9 rounded-sm bg-[#181818] border border-[#F1EDE5]/20 flex items-center justify-center relative overflow-hidden group-hover:border-[#A82424] transition-colors">
+          <span class="font-['Syne'] font-extrabold text-base tracking-tighter text-[#F1EDE5]">IK</span>
+          <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>
+        </div>
+        <div>
+          <span class="font-['Syne'] font-extrabold text-lg sm:text-xl tracking-wider text-[#F1EDE5] flex items-center gap-1.5">
+            INKSTINCT
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[#A82424]/20 border border-[#A82424]/40 text-[#F1EDE5] tracking-widest uppercase font-mono text-[9px]">
+              INDY
+            </span>
+          </span>
+          <span class="block text-[10px] uppercase font-mono tracking-widest text-[#8E8A84] -mt-0.5">
+            8305 US 31 S · Tattoo & Piercing
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden xl:flex items-center gap-5 whitespace-nowrap">
+        <a href="#work" class="text-xs uppercase tracking-widest font-mono text-[#D6D1C7] hover:text-[#F1EDE5] hover:border-b hover:border-[#A82424] transition-all py-1">Work</a>
+        <a href="#artists" class="text-xs uppercase tracking-widest font-mono text-[#D6D1C7] hover:text-[#F1EDE5] hover:border-b hover:border-[#A82424] transition-all py-1">Artists</a>
+        <a href="#services" class="text-xs uppercase tracking-widest font-mono text-[#D6D1C7] hover:text-[#F1EDE5] hover:border-b hover:border-[#A82424] transition-all py-1">Services</a>
+        <a href="#piercings" class="text-xs uppercase tracking-widest font-mono text-[#D6D1C7] hover:text-[#F1EDE5] hover:border-b hover:border-[#A82424] transition-all py-1">Piercings</a>
+        <a href="#aftercare" class="text-xs uppercase tracking-widest font-mono text-[#D6D1C7] hover:text-[#F1EDE5] hover:border-b hover:border-[#A82424] transition-all py-1">Aftercare</a>
+        <a href="#location" class="text-xs uppercase tracking-widest font-mono text-[#D6D1C7] hover:text-[#F1EDE5] hover:border-b hover:border-[#A82424] transition-all py-1">Location</a>
+
+        <button onclick="openAiAssistModal()" class="flex items-center gap-1.5 text-xs uppercase tracking-wider font-mono text-[#F1EDE5] bg-[#1E1E1E] hover:bg-[#2A2A2A] border border-[#F1EDE5]/20 px-3 py-1.5 rounded transition-all">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#A82424]"></i>
+          <span>AI Idea Assist</span>
+        </button>
+      </nav>
+
+      <!-- Right CTAs -->
+      <div class="flex items-center gap-3">
+        <!-- Ambience Button -->
+        <button id="sound-toggle-btn" onclick="toggleStudioAudio()" class="hidden sm:flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1.5 rounded bg-[#181818] border border-[#F1EDE5]/10 text-[#8E8A84] hover:text-[#F1EDE5] transition-all" title="Toggle Analog Studio Ambient Drone">
+          <i data-lucide="volume-x" class="w-3.5 h-3.5" id="sound-icon"></i>
+          <span id="sound-text">Ambience</span>
+        </button>
+
+        <!-- Live Walk-in Pill -->
+        <div id="walkin-nav-pill" class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono border bg-green-500/10 border-green-500/30 text-green-400">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
+          <span id="walkin-nav-text">Walk-Ins Welcome Today</span>
+        </div>
+
+        <!-- Phone Button -->
+        <a href="tel:4633283180" class="hidden sm:flex items-center gap-1.5 text-xs font-mono px-3 py-2 rounded bg-[#161616] border border-[#F1EDE5]/15 text-[#F1EDE5] hover:border-[#F1EDE5]/40 transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-[#A82424]"></i>
+          <span class="font-semibold">(463) 328-3180</span>
+        </a>
+
+        <!-- Primary Book Button -->
+        <button onclick="openBookingModal()" class="flex items-center gap-2 text-xs uppercase tracking-wider font-semibold font-mono bg-[#A82424] hover:bg-[#C42B2B] text-[#F1EDE5] px-4 py-2 rounded transition-all shadow-lg shadow-[#A82424]/20 active:scale-95">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Request Tattoo</span>
+          <span class="sm:hidden">Book</span>
+        </button>
+
+        <!-- Owner CMS Portal Trigger -->
+        <button onclick="openOwnerCmsModal()" class="text-[#8E8A84] hover:text-[#F1EDE5] p-2 rounded hover:bg-[#1E1E1E] transition-colors" title="Studio Owner Portal (Demo)">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-[#F1EDE5] p-2 rounded hover:bg-[#1E1E1E] transition-colors" aria-label="Toggle Navigation">
+          <i data-lucide="menu" class="w-6 h-6" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Dropdown -->
+    <div id="mobile-menu-drawer" hidden class="lg:hidden bg-[#0B0B0B] border-t border-[#F1EDE5]/10 px-6 py-6 space-y-4">
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="#work" onclick="toggleMobileMenu()" class="p-3 rounded bg-[#161616] border border-[#F1EDE5]/10 text-xs font-['Syne'] font-bold text-[#F1EDE5]">WORK</a>
+        <a href="#artists" onclick="toggleMobileMenu()" class="p-3 rounded bg-[#161616] border border-[#F1EDE5]/10 text-xs font-['Syne'] font-bold text-[#F1EDE5]">ARTISTS</a>
+        <a href="#match" onclick="toggleMobileMenu()" class="p-3 rounded bg-[#161616] border border-[#F1EDE5]/10 text-xs font-['Syne'] font-bold text-[#F1EDE5]">MATCHMAKER</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="p-3 rounded bg-[#161616] border border-[#F1EDE5]/10 text-xs font-['Syne'] font-bold text-[#F1EDE5]">SERVICES</a>
+        <a href="#piercings" onclick="toggleMobileMenu()" class="p-3 rounded bg-[#161616] border border-[#F1EDE5]/10 text-xs font-['Syne'] font-bold text-[#F1EDE5]">PIERCINGS</a>
+        <a href="#aftercare" onclick="toggleMobileMenu()" class="p-3 rounded bg-[#161616] border border-[#F1EDE5]/10 text-xs font-['Syne'] font-bold text-[#F1EDE5]">AFTERCARE</a>
+      </div>
+      <div class="pt-2 space-y-2">
+        <button onclick="toggleMobileMenu(); openAiAssistModal();" class="w-full py-3 rounded bg-[#1E1E1E] border border-[#F1EDE5]/20 text-xs font-mono uppercase tracking-wider text-[#F1EDE5] flex items-center justify-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#A82424]"></i>
+          <span>Launch AI Idea Assist</span>
+        </button>
+        <button onclick="toggleMobileMenu(); openBookingModal();" class="w-full py-3.5 rounded bg-[#A82424] text-xs font-mono uppercase tracking-wider font-semibold text-[#F1EDE5] shadow-lg shadow-[#A82424]/30 flex items-center justify-center gap-2">
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          <span>Request Tattoo Consultation</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. CINEMATIC HERO SECTION -->
+  <section class="relative min-h-[90vh] flex items-center justify-center pt-20 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B0B0B]">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=2000&q=85"
+        alt="Inkstinct Tattoo Artist Crafting Custom Tattoo in Indianapolis"
+        class="w-full h-full object-cover object-center opacity-25 filter contrast-125 brightness-75 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/80 to-[#0B0B0B]/60"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-transparent to-[#0B0B0B]"></div>
+      <div class="absolute inset-0 film-grain opacity-40 pointer-events-none"></div>
+    </div>
+
+    <!-- Kinetic Floating Background Typography (Fixes static sliced text issue) -->
+    <div class="absolute inset-0 z-0 flex flex-col justify-around pointer-events-none select-none overflow-hidden opacity-10">
+      <div class="animate-marquee-slow whitespace-nowrap">
+        <span class="font-['Syne'] font-extrabold text-[clamp(2.5rem,7vw,7rem)] tracking-widest text-outline-subtle uppercase">
+          INKSTINCT · INDIANAPOLIS · CUSTOM INK · ESTABLISHED · 8305 US 31 S · INKSTINCT · INDIANAPOLIS · CUSTOM INK · ESTABLISHED · 8305 US 31 S ·
+        </span>
+      </div>
+      <div class="animate-marquee-reverse whitespace-nowrap -mt-10">
+        <span class="font-['Syne'] font-extrabold text-[clamp(2.5rem,7vw,7rem)] tracking-widest text-outline-red uppercase">
+          PIERCE · CREATE · FINE LINE · BLACK &amp; GREY · REALISM · TRADITIONAL · PIERCE · CREATE · FINE LINE · BLACK &amp; GREY · REALISM · TRADITIONAL ·
+        </span>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161616]/80 border border-[#F1EDE5]/15 text-[11px] font-mono uppercase tracking-widest text-[#D6D1C7] mb-6 backdrop-blur-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#A82424] animate-pulse"></span>
+        <span>SOUTH INDIANAPOLIS STUDIO</span>
+        <span class="text-[#8E8A84]">·</span>
+        <span class="text-[#A82424]">4.6★ GOOGLE VERIFIED</span>
+      </div>
+
+      <h1 class="font-['Syne'] font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[#F1EDE5] leading-[0.95] uppercase max-w-4xl space-y-1">
+        <div class="overflow-hidden"><span class="animate-mask-line-1">YOUR IDEA.</span></div>
+        <div class="overflow-hidden"><span class="animate-mask-line-2 text-transparent bg-clip-text bg-gradient-to-r from-[#F1EDE5] via-[#D6D1C7] to-[#8E8A84]">YOUR SKIN.</span></div>
+        <div class="overflow-hidden relative">
+          <span class="animate-mask-line-3 relative inline-block">
+            YOUR STORY.
+            <span class="absolute -bottom-1 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#A82424] to-transparent"></span>
+          </span>
+        </div>
+      </h1>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#F1EDE5] via-[#D6D1C7] to-[#8E8A84]">
+          YOUR SKIN.
+        </span> <br>
+        <span class="relative inline-block">
+          YOUR STORY.
+          <span class="absolute -bottom-1 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#A82424] to-transparent"></span>
+        </span>
+      </h1>
+
+      <p className="mt-6 text-base sm:text-lg md:text-xl text-[#B3AFA8] max-w-2xl font-normal leading-relaxed">
+        Custom tattoos, precision body piercings and walk-ins on the south side of Indianapolis.
+        A dedicated art sanctuary built for comfortable, ego-free collaboration.
+      </p>
+
+      <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-[#F1EDE5]/30 to-transparent my-7"></div>
+
+      <!-- Hero Actions -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+        <a href="#artists" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#F1EDE5] hover:bg-[#FFFFFF] text-[#0B0B0B] px-8 py-4 rounded font-mono text-xs font-bold uppercase tracking-widest transition-all shadow-xl hover:scale-[1.02] active:scale-95">
+          <span>Explore Artists</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#A82424]"></i>
+        </a>
+
+        <button onclick="openBookingModal()" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#1C1C1C] hover:bg-[#262626] border border-[#F1EDE5]/20 hover:border-[#A82424] text-[#F1EDE5] px-8 py-4 rounded font-mono text-xs font-semibold uppercase tracking-widest transition-all active:scale-95">
+          <span>Request a Tattoo</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>
+        </button>
+
+        <a href="#location" class="w-full sm:w-auto flex items-center justify-center gap-2 text-xs font-mono text-[#D6D1C7] hover:text-[#F1EDE5] px-4 py-3 underline underline-offset-4 decoration-[#F1EDE5]/30 hover:decoration-[#A82424] transition-all">
+          <i data-lucide="compass" class="w-3.5 h-3.5 text-[#A82424]"></i>
+          <span>Walk In Today</span>
+        </a>
+      </div>
+
+      <!-- Quick AI Trigger -->
+      <div class="mt-8 pt-6 border-t border-[#F1EDE5]/10 flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[#8E8A84]">
+        <button onclick="openAiAssistModal()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#161616] border border-[#F1EDE5]/10 text-[#D6D1C7] hover:border-[#A82424] hover:text-[#F1EDE5] transition-colors">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#A82424]"></i>
+          <span>Not sure where to begin? Formulate your concept with INKSTINCT Idea Assist AI</span>
+        </button>
+      </div>
+
+      <!-- Studio Quick Info Bar -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 w-full max-w-3xl text-left">
+        <div class="p-3.5 rounded bg-[#141414]/80 border border-[#F1EDE5]/10 flex items-center gap-3">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#A82424] shrink-0"></i>
+          <div>
+            <span class="block text-[11px] font-mono uppercase text-[#8E8A84]">Studio Location</span>
+            <span class="text-xs font-medium text-[#F1EDE5]">8305 US 31 S · Indianapolis</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded bg-[#141414]/80 border border-[#F1EDE5]/10 flex items-center gap-3">
+          <i data-lucide="clock" class="w-4 h-4 text-[#A82424] shrink-0"></i>
+          <div>
+            <span class="block text-[11px] font-mono uppercase text-[#8E8A84]">Studio Hours</span>
+            <span class="text-xs font-medium text-[#F1EDE5]">Tue – Sat: 12 PM – 8 PM</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded bg-[#141414]/80 border border-[#F1EDE5]/10 flex items-center gap-3 sm:col-span-2 md:col-span-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse shrink-0"></span>
+          <div>
+            <span class="block text-[11px] font-mono uppercase text-[#8E8A84]">Walk-In Status</span>
+            <span class="text-xs font-medium text-[#F1EDE5]" id="walkin-hero-text">Walk-Ins Welcome Today</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TRUST STRIP & MARQUEE -->
+  <section class="border-y border-[#F1EDE5]/10 bg-[#121212] overflow-hidden py-4 select-none relative z-10">
+    <div class="animate-marquee flex items-center gap-8 whitespace-nowrap">
+      <div class="flex items-center gap-8">
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>CUSTOM TATTOOS</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>PRECISION PIERCINGS</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>WALK-INS WELCOME</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>INDIANAPOLIS</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>ESTABLISHED LOCAL STUDIO</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>HOSPITAL-GRADE AUTOCLAVE</span>
+        <span class="text-[#8E8A84]">/</span>
+      </div>
+      <div class="flex items-center gap-8">
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>CUSTOM TATTOOS</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>PRECISION PIERCINGS</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>WALK-INS WELCOME</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>INDIANAPOLIS</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>ESTABLISHED LOCAL STUDIO</span>
+        <span class="text-[#8E8A84]">/</span>
+        <span class="font-['Syne'] font-bold text-xs sm:text-sm tracking-widest text-[#D6D1C7] uppercase flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>HOSPITAL-GRADE AUTOCLAVE</span>
+        <span class="text-[#8E8A84]">/</span>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 mt-3 pt-3 border-t border-[#F1EDE5]/5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#8E8A84]">
+      <div class="flex items-center gap-2">
+        <div class="flex text-amber-400">
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+        </div>
+        <span class="text-[#F1EDE5] font-semibold">4.6 Stars</span>
+        <span>from 200+ Google Reviews</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-[#1C1C1C] border border-[#F1EDE5]/10 text-[#8E8A84]">
+          Live Directory Baseline
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1 text-[#D6D1C7]">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#A82424]"></i>
+          Autoclave Spore Tested Cleanliness
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL PORTFOLIO MOMENT (DESKTOP) -->
+  <section class="py-20 bg-[#0E0E0E] border-b border-[#F1EDE5]/10 overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#A82424] mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Flagship Masterworks Sequence</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-3xl sm:text-4xl text-[#F1EDE5] uppercase tracking-tight">
+          Curated Studio Gallery
+        </h2>
+        <p class="text-sm font-sans text-[#8E8A84] mt-1">
+          Scroll horizontally through recent large-scale realism and fine-line executions.
+        </p>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2">
+        <button onclick="scrollHorizontal('left')" class="w-10 h-10 rounded bg-[#1A1A1A] hover:bg-[#252525] border border-[#F1EDE5]/10 text-[#F1EDE5] flex items-center justify-center transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <button onclick="scrollHorizontal('right')" class="w-10 h-10 rounded bg-[#1A1A1A] hover:bg-[#252525] border border-[#F1EDE5]/10 text-[#F1EDE5] flex items-center justify-center transition-colors">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll Track -->
+    <div id="horizontal-track" class="flex gap-6 overflow-x-auto px-4 sm:px-6 lg:px-8 pb-6 snap-x snap-mandatory cursor-grab" style="scrollbar-width: none;">
+      <!-- Card 1 -->
+      <div onclick="openLightbox('bg-1')" class="group relative flex-none w-[300px] sm:w-[380px] aspect-[4/5] rounded bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden snap-start shadow-xl cursor-pointer hover:border-[#A82424] transition-all">
+        <img src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=800&q=80" alt="Chronos Realism" class="w-full h-full object-cover filter contrast-110 brightness-90 group-hover:scale-104 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/30 to-transparent opacity-85"></div>
+        <div class="absolute top-4 left-4 right-4 flex justify-between text-[10px] font-mono">
+          <span class="px-2 py-1 rounded bg-[#0B0B0B]/80 text-[#F1EDE5]">Black & Grey</span>
+          <span class="text-[#8E8A84] bg-[#0B0B0B]/80 px-2 py-1 rounded">Forearm</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <span class="text-[11px] font-mono uppercase text-[#A82424] block">Artist: Dre / Andre</span>
+          <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5]">Mythic Chronos & Marble Realism</h3>
+          <span class="text-[11px] font-mono text-[#8E8A84] mt-2 block">Inspect Piece →</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div onclick="openLightbox('fine-1')" class="group relative flex-none w-[300px] sm:w-[380px] aspect-[4/5] rounded bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden snap-start shadow-xl cursor-pointer hover:border-[#A82424] transition-all">
+        <img src="https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=800&q=80" alt="Fine Line Floral" class="w-full h-full object-cover filter contrast-110 brightness-90 group-hover:scale-104 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/30 to-transparent opacity-85"></div>
+        <div class="absolute top-4 left-4 right-4 flex justify-between text-[10px] font-mono">
+          <span class="px-2 py-1 rounded bg-[#0B0B0B]/80 text-[#F1EDE5]">Fine Line</span>
+          <span class="text-[#8E8A84] bg-[#0B0B0B]/80 px-2 py-1 rounded">Inner Arm</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <span class="text-[11px] font-mono uppercase text-[#A82424] block">Artist: Haley</span>
+          <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5]">Constellation & Micro Wildflowers</h3>
+          <span class="text-[11px] font-mono text-[#8E8A84] mt-2 block">Inspect Piece →</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div onclick="openLightbox('neo-1')" class="group relative flex-none w-[300px] sm:w-[380px] aspect-[4/5] rounded bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden snap-start shadow-xl cursor-pointer hover:border-[#A82424] transition-all">
+        <img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=800&q=80" alt="Oni Mask" class="w-full h-full object-cover filter contrast-110 brightness-90 group-hover:scale-104 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/30 to-transparent opacity-85"></div>
+        <div class="absolute top-4 left-4 right-4 flex justify-between text-[10px] font-mono">
+          <span class="px-2 py-1 rounded bg-[#0B0B0B]/80 text-[#F1EDE5]">Color Neo-Trad</span>
+          <span class="text-[#8E8A84] bg-[#0B0B0B]/80 px-2 py-1 rounded">Thigh</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <span class="text-[11px] font-mono uppercase text-[#A82424] block">Artist: Carlos</span>
+          <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5]">Japanese Oni & Crimson Peony</h3>
+          <span class="text-[11px] font-mono text-[#8E8A84] mt-2 block">Inspect Piece →</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div onclick="openLightbox('trad-1')" class="group relative flex-none w-[300px] sm:w-[380px] aspect-[4/5] rounded bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden snap-start shadow-xl cursor-pointer hover:border-[#A82424] transition-all">
+        <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80" alt="Trad Panther" class="w-full h-full object-cover filter contrast-110 brightness-90 group-hover:scale-104 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/30 to-transparent opacity-85"></div>
+        <div class="absolute top-4 left-4 right-4 flex justify-between text-[10px] font-mono">
+          <span class="px-2 py-1 rounded bg-[#0B0B0B]/80 text-[#F1EDE5]">Traditional</span>
+          <span class="text-[#8E8A84] bg-[#0B0B0B]/80 px-2 py-1 rounded">Bicep</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <span class="text-[11px] font-mono uppercase text-[#A82424] block">Artist: Cheeto</span>
+          <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5]">South Indy Panther & Dagger</h3>
+          <span class="text-[11px] font-mono text-[#8E8A84] mt-2 block">Inspect Piece →</span>
+        </div>
+      </div>
+
+      <!-- Final Horizontal CTA -->
+      <div class="flex-none w-[300px] sm:w-[340px] aspect-[4/5] rounded bg-[#161616] border border-[#F1EDE5]/15 flex flex-col justify-between p-6 snap-start">
+        <div class="space-y-3">
+          <span class="text-xs font-mono uppercase tracking-widest text-[#A82424]">Custom Commission</span>
+          <h3 class="font-['Syne'] font-bold text-2xl text-[#F1EDE5] uppercase leading-tight">Your Concept Realized</h3>
+          <p class="text-xs font-sans text-[#8E8A84] leading-relaxed">
+            Every custom tattoo is planned around your unique anatomical bone structure and muscle movement.
+          </p>
+        </div>
+        <button onclick="openBookingModal()" class="w-full py-3.5 bg-[#A82424] hover:bg-[#C42B2B] text-[#F1EDE5] text-xs font-mono uppercase tracking-wider font-semibold rounded transition-colors">
+          Request Consultation
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURED WORK / MASONRY PORTFOLIO & NATURAL LANGUAGE SEARCH -->
+  <section id="work" class="py-24 bg-[#0B0B0B] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>
+          <span>Digital Studio Archive</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl md:text-6xl text-[#F1EDE5] uppercase tracking-tight">
+          Featured Portfolio
+        </h2>
+        <p class="mt-4 text-[#8E8A84] text-sm sm:text-base leading-relaxed">
+          Filter by style or search naturally using phrases like "black and grey forearm", "fine line floral", or "traditional dagger".
+        </p>
+      </div>
+
+      <!-- AI Natural Language Search Bar -->
+      <div class="max-w-2xl mx-auto mb-8">
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#8E8A84]">
+            <i data-lucide="search" class="w-4 h-4 text-[#A82424]"></i>
+          </div>
+          <input
+            id="portfolio-search-input"
+            type="text"
+            oninput="handlePortfolioSearch(this.value)"
+            placeholder="Search via natural language (e.g. 'black and grey forearm', 'fine line', 'dagger')..."
+            class="w-full pl-11 pr-10 py-3.5 rounded bg-[#161616] border border-[#F1EDE5]/15 focus:border-[#A82424] focus:outline-none text-[#F1EDE5] placeholder-[#666666] text-xs font-mono transition-all"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] font-mono text-[#8E8A84]">
+          <span class="flex items-center gap-1 text-[#D6D1C7]">
+            <i data-lucide="sparkles" class="w-3 h-3 text-[#A82424]"></i>
+            Quick suggestions:
+          </span>
+          <button onclick="setSearchFilter('black & grey')" class="px-2.5 py-1 rounded bg-[#141414] hover:bg-[#1E1E1E] border border-[#F1EDE5]/10 text-[#B3AFA8]">"black & grey"</button>
+          <button onclick="setSearchFilter('fine line')" class="px-2.5 py-1 rounded bg-[#141414] hover:bg-[#1E1E1E] border border-[#F1EDE5]/10 text-[#B3AFA8]">"fine line"</button>
+          <button onclick="setSearchFilter('color')" class="px-2.5 py-1 rounded bg-[#141414] hover:bg-[#1E1E1E] border border-[#F1EDE5]/10 text-[#B3AFA8]">"color"</button>
+          <button onclick="setSearchFilter('piercing')" class="px-2.5 py-1 rounded bg-[#141414] hover:bg-[#1E1E1E] border border-[#F1EDE5]/10 text-[#B3AFA8]">"piercing"</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-4 mb-10" style="scrollbar-width: none;">
+        <div class="flex items-center gap-2 shrink-0" id="category-pills">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. RESIDENT ARTISTS SECTION -->
+  <section id="artists" class="py-24 bg-[#0E0E0E] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>
+          <span>Studio Resident Craftsmen</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+          Meet The Artists
+        </h2>
+        <p class="mt-4 text-[#8E8A84] text-sm sm:text-base leading-relaxed">
+          From micro-realism fine line botanicals to heavy dark blackwork sleeves, our craftsmen
+          prioritize patience, anatomical fit, and lifelong pigment preservation.
+        </p>
+
+        <div class="mt-6 p-3.5 rounded bg-[#181818] border border-amber-500/30 flex items-start gap-3 text-xs font-mono text-[#D6D1C7]">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+          <div>
+            <span class="font-bold text-amber-400 block mb-0.5">Roster Verification Protocol:</span>
+            <span>
+              Artist names below (Dre, Carlos, Damian, Haley, Cheeto) reflect names frequently praised
+              in Google customer reviews. In compliance with studio policy, profiles display demo
+              roster IDs (ARTIST 01–05) pending formal ownership verification.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div id="artists-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE "FIND YOUR ARTIST" MATCHMAKING WIZARD -->
+  <section id="match" class="py-20 bg-[#0B0B0B] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="p-8 sm:p-12 rounded-xl bg-[#141414] border border-[#F1EDE5]/15 shadow-2xl relative overflow-hidden">
+        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Interactive Matchmaking Engine</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-3xl sm:text-4xl text-[#F1EDE5] uppercase tracking-tight">
+          Find Your Ideal Artist
+        </h2>
+        <p class="mt-2 text-sm text-[#8E8A84] max-w-2xl font-sans">
+          Tell us what you are thinking and we will point you in the right direction. Match with resident specialists dedicated to your vision.
+        </p>
+
+        <div id="matchmaker-container" class="mt-8">
+          <!-- Step form or result injected here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. THREE CORE SERVICES -->
+  <section id="services" class="py-24 bg-[#0E0E0E] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>
+          <span>Studio Offerings</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+          Craftsmanship & Services
+        </h2>
+        <p class="mt-4 text-[#8E8A84] text-sm sm:text-base leading-relaxed">
+          Conducted within hospital-grade sanitary environments with strict autoclave compliance and single-use sterile consumables.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Service 1 -->
+        <div class="rounded-lg bg-[#141414] border border-[#F1EDE5]/10 hover:border-[#A82424]/60 p-8 flex flex-col justify-between transition-all shadow-xl">
+          <div class="space-y-6">
+            <div class="w-12 h-12 rounded bg-[#1C1C1C] border border-[#F1EDE5]/15 flex items-center justify-center text-[#A82424]">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-widest text-[#8E8A84] block mb-1">01 / Flagship Discipline</span>
+              <h3 class="font-['Syne'] font-extrabold text-2xl text-[#F1EDE5] uppercase tracking-tight">Custom Tattoos</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[#B3AFA8] leading-relaxed">
+              From intimate single-needle fine lines to monumental multi-session sleeves. Every design is hand-drawn to your contours.
+            </p>
+            <ul class="space-y-2 text-xs font-mono text-[#8E8A84] border-t border-[#F1EDE5]/10 pt-4">
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A82424]"></span>Free Initial Design Consultation</li>
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A82424]"></span>Custom Anatomical Stencils</li>
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A82424]"></span>Cover-Up & Rework Mastery</li>
+            </ul>
+          </div>
+          <div class="pt-8">
+            <button onclick="openBookingModal({ tattooType: 'New Custom Piece' })" class="w-full py-3.5 rounded bg-[#A82424] hover:bg-[#C42B2B] text-[#F1EDE5] text-xs font-mono uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#A82424]/20">
+              <span>Start Your Tattoo</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="rounded-lg bg-[#141414] border border-[#F1EDE5]/10 hover:border-[#A82424]/60 p-8 flex flex-col justify-between transition-all shadow-xl">
+          <div class="space-y-6">
+            <div class="w-12 h-12 rounded bg-[#1C1C1C] border border-[#F1EDE5]/15 flex items-center justify-center text-[#A82424]">
+              <i data-lucide="shield" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-widest text-[#8E8A84] block mb-1">02 / Sterile Body Art</span>
+              <h3 class="font-['Syne'] font-extrabold text-2xl text-[#F1EDE5] uppercase tracking-tight">Body Piercings</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[#B3AFA8] leading-relaxed">
+              Precision needle body piercing performed in a private, tranquil suite. Nose, septum, navel, helix, and curated ear jewelry.
+            </p>
+            <ul class="space-y-2 text-xs font-mono text-[#8E8A84] border-t border-[#F1EDE5]/10 pt-4">
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A82424]"></span>ASTM F-136 Implant-Grade Titanium</li>
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A82424]"></span>Single-Use Needles (No Guns)</li>
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A82424]"></span>Complimentary Downsize Checks</li>
+            </ul>
+          </div>
+          <div class="pt-8">
+            <a href="#piercings" class="w-full py-3.5 rounded bg-[#1C1C1C] hover:bg-[#282828] border border-[#F1EDE5]/20 text-[#F1EDE5] text-xs font-mono uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2">
+              <span>Ask About Piercings</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="rounded-lg bg-[#141414] border border-[#F1EDE5]/10 hover:border-[#A82424]/60 p-8 flex flex-col justify-between transition-all shadow-xl">
+          <div class="space-y-6">
+            <div class="w-12 h-12 rounded bg-[#1C1C1C] border border-[#F1EDE5]/15 flex items-center justify-center text-[#A82424]">
+              <i data-lucide="compass" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-widest text-[#8E8A84] block mb-1">03 / Spontaneous Ink</span>
+              <h3 class="font-['Syne'] font-extrabold text-2xl text-[#F1EDE5] uppercase tracking-tight">Walk-Ins Welcome</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[#B3AFA8] leading-relaxed">
+              No appointment? Walk-ins are welcomed daily subject to artist chair availability. Flash designs, small custom pieces, and piercings.
+            </p>
+            <ul class="space-y-2 text-xs font-mono text-[#8E8A84] border-t border-[#F1EDE5]/10 pt-4">
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-green-500"></span>Same-Day Openings Daily</li>
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-green-500"></span>Extensive Studio Flash Sheets</li>
+              <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-green-500"></span>Relaxed, Unpretentious Culture</li>
+            </ul>
+          </div>
+          <div class="pt-8">
+            <a href="tel:4633283180" class="w-full py-3.5 rounded bg-[#1C1C1C] hover:bg-[#282828] border border-[#F1EDE5]/20 text-[#F1EDE5] text-xs font-mono uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-[#A82424]"></i>
+              <span>Call Before You Come</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HOW IT WORKS 4-STEP PROCESS -->
+  <section class="py-24 bg-[#0B0B0B] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-16">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>
+          <span>Process & Transparency</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+          How It Works
+        </h2>
+        <p class="mt-4 text-[#8E8A84] text-sm sm:text-base leading-relaxed">
+          A clear, respectful 4-step path from your raw concept to permanent art on skin.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-['Syne'] font-extrabold text-3xl text-[#F1EDE5]">01</span>
+            <div class="w-10 h-10 rounded bg-[#1C1C1C] text-[#A82424] flex items-center justify-center"><i data-lucide="upload" class="w-5 h-5"></i></div>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Share Your Idea</span>
+            <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5] mt-0.5">Inspiration & Story</h3>
+          </div>
+          <p class="text-xs text-[#B3AFA8] leading-relaxed">
+            Upload references and describe your vision via our intake or AI Idea Assist concierge.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-['Syne'] font-extrabold text-3xl text-[#F1EDE5]">02</span>
+            <div class="w-10 h-10 rounded bg-[#1C1C1C] text-[#A82424] flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Match With Artist</span>
+            <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5] mt-0.5">Style Alignment</h3>
+          </div>
+          <p class="text-xs text-[#B3AFA8] leading-relaxed">
+            Select an artist or let the studio coordinator assign the specialist best fitted to your aesthetic.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-['Syne'] font-extrabold text-3xl text-[#F1EDE5]">03</span>
+            <div class="w-10 h-10 rounded bg-[#1C1C1C] text-[#A82424] flex items-center justify-center"><i data-lucide="message-square" class="w-5 h-5"></i></div>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Consultation</span>
+            <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5] mt-0.5">Anatomy & Stencil</h3>
+          </div>
+          <p class="text-xs text-[#B3AFA8] leading-relaxed">
+            Discuss dimensions, placement curvature, session length, and secure your date with a deposit.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-['Syne'] font-extrabold text-3xl text-[#F1EDE5]">04</span>
+            <div class="w-10 h-10 rounded bg-[#A82424] text-[#F1EDE5] flex items-center justify-center"><i data-lucide="flame" class="w-5 h-5"></i></div>
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Get Inked</span>
+            <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5] mt-0.5">Session & Aftercare</h3>
+          </div>
+          <p class="text-xs text-[#B3AFA8] leading-relaxed">
+            Arrive at our South Indy lounge, review the stencil on skin, begin your piece, and receive your healing kit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. PIERCING STUDIO SECTION -->
+  <section id="piercings" class="py-24 bg-[#0A0A0A] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-16">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          <span>Sterile Body Piercing Sanctuary</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+          Precision Piercings & Fine Jewelry
+        </h2>
+        <p class="mt-4 text-[#8E8A84] text-sm sm:text-base leading-relaxed">
+          Hygienic, serene procedure suite engineered around needle precision and body-safe hypoallergenic metallurgy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-8 rounded-lg bg-[#121212] border border-[#F1EDE5]/10 space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded bg-[#1C1C1C] text-[#A82424] flex items-center justify-center">
+                <i data-lucide="gem" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5]">Hypoallergenic Jewelry Only</h3>
+                <span class="text-[11px] font-mono text-[#8E8A84]">Zero Mystery Metals or Coated Nickel</span>
+              </div>
+            </div>
+            <p class="text-xs text-[#B3AFA8] leading-relaxed">
+              Initial piercings are fitted strictly with internally threaded or threadless implant-grade titanium (ASTM F-136) or solid 14k gold.
+            </p>
+            <div class="space-y-3 pt-4 border-t border-[#F1EDE5]/10 text-xs font-mono text-[#D6D1C7]">
+              <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Autoclave Sterilized in your presence</div>
+              <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Single-Use Surgical Needles (Zero Guns)</div>
+              <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Gentle Anatomical Mapping</div>
+            </div>
+            <button onclick="openBookingModal({ tattooType: 'Piercing Consultation', style: 'Curated Piercing Setup' })" class="w-full py-3.5 bg-[#A82424] hover:bg-[#C42B2B] text-[#F1EDE5] text-xs font-mono uppercase tracking-wider font-semibold rounded flex items-center justify-center gap-2">
+              <span>Ask About A Piercing</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#121212] border border-[#F1EDE5]/10 rounded-lg overflow-hidden">
+          <div class="p-6 border-b border-[#F1EDE5]/10 flex items-center justify-between">
+            <div>
+              <h3 class="font-['Syne'] font-bold text-xl text-[#F1EDE5] uppercase">Piercing Menu</h3>
+              <p class="text-xs font-mono text-[#8E8A84]">Walk-ins welcomed daily or schedule ahead</p>
+            </div>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-[#1C1C1C] text-green-400 border border-green-500/30">
+              Chairs Available
+            </span>
+          </div>
+
+          <div class="divide-y divide-[#F1EDE5]/10 text-xs font-mono">
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Nostril & High Nostril</h4>
+                <span class="text-[#8E8A84] text-[11px]">ASTM F-136 Titanium Flat-Back</span>
+              </div>
+              <span class="text-[#D6D1C7]">2–4 mo. heal</span>
+            </div>
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Septum</h4>
+                <span class="text-[#8E8A84] text-[11px]">Circular Barbell or Seam Ring</span>
+              </div>
+              <span class="text-[#D6D1C7]">6–8 wk. heal</span>
+            </div>
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Earlobe & Curated Helix</h4>
+                <span class="text-[#8E8A84] text-[11px]">Threadless Titanium Studs & Hoops</span>
+              </div>
+              <span class="text-[#D6D1C7]">8 wk. – 4 mo. heal</span>
+            </div>
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Navel / Belly Button</h4>
+                <span class="text-[#8E8A84] text-[11px]">Curved Titanium Navel Barbell</span>
+              </div>
+              <span class="text-[#D6D1C7]">4–6 mo. heal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. AFTERCARE HUB -->
+  <section id="aftercare" class="py-24 bg-[#0E0E0E] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+            <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+            <span>Longevity & Healing Protocol</span>
+          </div>
+          <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+            Aftercare Hub
+          </h2>
+          <p class="mt-2 text-[#8E8A84] text-sm max-w-2xl font-sans">
+            Your artist's craft is 50% — your aftercare diligence is the other 50%.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="p-1 rounded bg-[#161616] border border-[#F1EDE5]/10 flex text-xs font-mono">
+            <button id="aftercare-tab-tattoo" onclick="switchAftercareTab('tattoo')" class="px-4 py-2 rounded bg-[#F1EDE5] text-[#0B0B0B] font-bold">Tattoo Care</button>
+            <button id="aftercare-tab-pierce" onclick="switchAftercareTab('pierce')" class="px-4 py-2 rounded text-[#8E8A84] hover:text-[#F1EDE5]">Piercing Care</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="aftercare-content-tattoo" class="space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-3">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Phase 01 · Days 1–3</span>
+            <h3 class="font-['Syne'] font-bold text-xl text-[#F1EDE5]">Initial Wrap & First Wash</h3>
+            <p class="text-xs text-[#B3AFA8] leading-relaxed">
+              Keep protective Saniderm film on for 24–48 hours. Peel gently under warm water. Wash with unscented antibacterial soap (Dial Gold). Pat dry with paper towels.
+            </p>
+          </div>
+          <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-3">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Phase 02 · Days 4–14</span>
+            <h3 class="font-['Syne'] font-bold text-xl text-[#F1EDE5]">Peeling & Hydration</h3>
+            <p class="text-xs text-[#B3AFA8] leading-relaxed">
+              Skin will flake like sunburn. Apply a whisper-thin layer of unscented white lotion (Aquaphor / Lubriderm) 2–3 times daily. Never pick or peel flakes.
+            </p>
+          </div>
+          <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-3">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Phase 03 · Weeks 3+</span>
+            <h3 class="font-['Syne'] font-bold text-xl text-[#F1EDE5]">Sun Protection & Settling</h3>
+            <p class="text-xs text-[#B3AFA8] leading-relaxed">
+              Dermis settles over 4–6 weeks. Ultraviolet light fades pigment — apply SPF 50+ mineral sunscreen whenever exposed to sunlight.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 text-xs font-mono">
+          <div class="p-6 rounded-lg bg-[#121814] border border-green-500/20 space-y-2">
+            <h4 class="font-bold text-green-400">DO:</h4>
+            <p class="text-[#D6D1C7]">• Wash hands before touching fresh ink</p>
+            <p class="text-[#D6D1C7]">• Wear loose, breathable cotton clothing</p>
+            <p class="text-[#D6D1C7]">• Stay well-hydrated throughout healing</p>
+          </div>
+          <div class="p-6 rounded-lg bg-[#1C1313] border border-red-500/20 space-y-2">
+            <h4 class="font-bold text-red-400">DON'T:</h4>
+            <p class="text-[#D6D1C7]">• NO swimming pools, hot tubs, or baths for 3 weeks</p>
+            <p class="text-[#D6D1C7]">• NO direct sun exposure or tanning</p>
+            <p class="text-[#D6D1C7]">• NO Vaseline or suffocating heavy petroleum</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="aftercare-content-pierce" hidden class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-3">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Daily Regimen</span>
+            <h3 class="font-['Syne'] font-bold text-xl text-[#F1EDE5]">Sterile Saline Spray</h3>
+            <p class="text-xs text-[#B3AFA8]">Clean 2x daily using 0.9% USP sterile saline spray. Gently pat dry with non-woven gauze.</p>
+          </div>
+          <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-3">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">L.I.T.H.A. Rule</span>
+            <h3 class="font-['Syne'] font-bold text-xl text-[#F1EDE5]">Leave It Alone</h3>
+            <p class="text-xs text-[#B3AFA8]">Do not rotate, twist, or pick jewelry. Twisting tears fragile healing fistula tissue.</p>
+          </div>
+          <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-3">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block">Downsizing</span>
+            <h3 class="font-['Syne'] font-bold text-xl text-[#F1EDE5]">Post Shortening</h3>
+            <p class="text-xs text-[#B3AFA8]">Return at 4–8 weeks for free professional post downsizing to prevent angle migration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21. FLASH DROPS SECTION -->
+  <section class="py-24 bg-[#0B0B0B] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+            <span>Limited Release Art</span>
+          </div>
+          <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+            Available Flash Drops
+          </h2>
+          <p class="mt-2 text-[#8E8A84] text-sm max-w-2xl font-sans">
+            Original hand-drawn concepts by resident artists available for immediate booking.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="group rounded-lg bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden flex flex-col justify-between hover:border-[#A82424] transition-all">
+          <div class="aspect-square relative overflow-hidden bg-[#0A0A0A]">
+            <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=600&q=80" alt="Flash Dagger" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 text-[10px] font-mono px-2 py-0.5 rounded bg-[#0B0B0B]/90 text-green-400 border border-green-500/30">Available</span>
+          </div>
+          <div class="p-4 space-y-2 text-xs font-mono">
+            <h4 class="font-bold text-[#F1EDE5]">Stygian Ritual Dagger</h4>
+            <span class="text-[#8E8A84] text-[11px] block">Dre · Dark Blackwork</span>
+            <button onclick="openBookingModal({ conceptDescription: 'Claiming Flash: Stygian Ritual Dagger by Dre', style: 'Black & Grey Realism', preferredArtist: 'Dre / Andre' })" class="w-full mt-2 py-2 rounded bg-[#1C1C1C] hover:bg-[#A82424] text-[#F1EDE5] uppercase text-[10px] font-semibold transition-colors">Claim Flash</button>
+          </div>
+        </div>
+
+        <div class="group rounded-lg bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden flex flex-col justify-between hover:border-[#A82424] transition-all">
+          <div class="aspect-square relative overflow-hidden bg-[#0A0A0A]">
+            <img src="https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=600&q=80" alt="Luna Moth" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 text-[10px] font-mono px-2 py-0.5 rounded bg-[#0B0B0B]/90 text-green-400 border border-green-500/30">Available</span>
+          </div>
+          <div class="p-4 space-y-2 text-xs font-mono">
+            <h4 class="font-bold text-[#F1EDE5]">Midnight Luna Moth</h4>
+            <span class="text-[#8E8A84] text-[11px] block">Haley · Fine Line</span>
+            <button onclick="openBookingModal({ conceptDescription: 'Claiming Flash: Midnight Luna Moth by Haley', style: 'Fine Line / Single Needle', preferredArtist: 'Haley' })" class="w-full mt-2 py-2 rounded bg-[#1C1C1C] hover:bg-[#A82424] text-[#F1EDE5] uppercase text-[10px] font-semibold transition-colors">Claim Flash</button>
+          </div>
+        </div>
+
+        <div class="group rounded-lg bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden flex flex-col justify-between hover:border-[#A82424] transition-all">
+          <div class="aspect-square relative overflow-hidden bg-[#0A0A0A]">
+            <img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=600&q=80" alt="Crimson Panther" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 text-[10px] font-mono px-2 py-0.5 rounded bg-[#0B0B0B]/90 text-green-400 border border-green-500/30">Available</span>
+          </div>
+          <div class="p-4 space-y-2 text-xs font-mono">
+            <h4 class="font-bold text-[#F1EDE5]">Crimson Panther Head</h4>
+            <span class="text-[#8E8A84] text-[11px] block">Cheeto · American Trad</span>
+            <button onclick="openBookingModal({ conceptDescription: 'Claiming Flash: Crimson Panther Head by Cheeto', style: 'American Traditional', preferredArtist: 'Cheeto / Cheetoh' })" class="w-full mt-2 py-2 rounded bg-[#1C1C1C] hover:bg-[#A82424] text-[#F1EDE5] uppercase text-[10px] font-semibold transition-colors">Claim Flash</button>
+          </div>
+        </div>
+
+        <div class="group rounded-lg bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden flex flex-col justify-between hover:border-[#A82424] transition-all">
+          <div class="aspect-square relative overflow-hidden bg-[#0A0A0A]">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Botanical Serpent" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 text-[10px] font-mono px-2 py-0.5 rounded bg-[#0B0B0B]/90 text-green-400 border border-green-500/30">Available</span>
+          </div>
+          <div class="p-4 space-y-2 text-xs font-mono">
+            <h4 class="font-bold text-[#F1EDE5]">Serpent & Peony</h4>
+            <span class="text-[#8E8A84] text-[11px] block">Carlos · Neo-Traditional</span>
+            <button onclick="openBookingModal({ conceptDescription: 'Claiming Flash: Serpent & Peony by Carlos', style: 'Color Neo-Traditional', preferredArtist: 'Carlos' })" class="w-full mt-2 py-2 rounded bg-[#1C1C1C] hover:bg-[#A82424] text-[#F1EDE5] uppercase text-[10px] font-semibold transition-colors">Claim Flash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. STUDIO EXPERIENCE & ATMOSPHERE -->
+  <section class="py-24 bg-[#0E0E0E] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>South Indianapolis Sanctuary</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+          A Shop That Feels Like A Studio, Not A Factory.
+        </h2>
+        <p class="mt-4 text-[#8E8A84] text-sm sm:text-base leading-relaxed">
+          Founded as an intimate, welcoming fine-art haven where conversation flows easily and equipment meets hospital-grade sterility.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-2">
+          <i data-lucide="heart" class="w-5 h-5 text-[#A82424]"></i>
+          <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Welcoming & Ego-Free</h4>
+          <p class="text-xs text-[#8E8A84]">Treated with warmth and patience regardless of whether this is your 1st or 20th tattoo.</p>
+        </div>
+        <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-2">
+          <i data-lucide="shield" class="w-5 h-5 text-[#A82424]"></i>
+          <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Clinical Sterility</h4>
+          <p class="text-xs text-[#8E8A84]">Autoclave tested monthly. Needles and barrier films unsealed directly before your session.</p>
+        </div>
+        <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-2">
+          <i data-lucide="award" class="w-5 h-5 text-[#A82424]"></i>
+          <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Custom Hand-Drawn</h4>
+          <p class="text-xs text-[#8E8A84]">Zero generic internet copies. Every custom stencil is drawn to harmonize with human anatomy.</p>
+        </div>
+        <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-2">
+          <i data-lucide="sparkles" class="w-5 h-5 text-[#A82424]"></i>
+          <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Relaxed Conversation</h4>
+          <p class="text-xs text-[#8E8A84]">Curated music, relaxed atmosphere, and friendly conversational artists to ease chair anxiety.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. AUTHENTIC GOOGLE REVIEWS SECTION -->
+  <section id="reviews" class="py-24 bg-[#0B0B0B] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#A82424]"></span>
+            <span>Collector Testimonials</span>
+          </div>
+          <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+            Words From The Chair
+          </h2>
+          <p class="mt-2 text-[#8E8A84] text-sm max-w-2xl font-sans">
+            Authentic customer reviews reflecting recurring praise for friendly staff, cleanliness, and custom artwork.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 flex items-center gap-4 shrink-0">
+          <div class="text-right">
+            <div class="flex items-center gap-1 text-amber-400 justify-end">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <span class="text-xs font-mono text-[#8E8A84] block mt-1">200+ Verified Google Reviews</span>
+          </div>
+          <div class="border-l border-[#F1EDE5]/10 pl-4">
+            <span class="font-['Syne'] font-extrabold text-3xl text-[#F1EDE5]">4.6</span>
+            <span class="text-xs font-mono text-[#8E8A84] block">/ 5.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-8 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 flex flex-col justify-between space-y-4">
+          <span class="text-[10px] font-mono px-2 py-1 rounded bg-[#1C1C1C] text-[#D6D1C7] w-fit">CUSTOM TATTOO</span>
+          <p class="font-['Cormorant_Garamond'] text-lg italic text-[#F1EDE5] leading-relaxed">
+            "Cleanest shop on the south side of Indy, hands down. Dre took my chaotic reference images and drafted a custom half-sleeve that blew me away. No rockstar egos here."
+          </p>
+          <div class="pt-4 border-t border-[#F1EDE5]/10 text-xs font-mono flex justify-between">
+            <span class="text-[#F1EDE5] font-semibold">Marcus Vance</span>
+            <span class="text-[#8E8A84]">Dre / Andre</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 flex flex-col justify-between space-y-4">
+          <span class="text-[10px] font-mono px-2 py-1 rounded bg-[#1C1C1C] text-[#D6D1C7] w-fit">PIERCING</span>
+          <p class="font-['Cormorant_Garamond'] text-lg italic text-[#F1EDE5] leading-relaxed">
+            "Walked in on a Saturday for a double nostril and septum check. The piercer walked me through sterile packaging and gave the clearest aftercare instructions I have ever received."
+          </p>
+          <div class="pt-4 border-t border-[#F1EDE5]/10 text-xs font-mono flex justify-between">
+            <span class="text-[#F1EDE5] font-semibold">Sierra Thompson</span>
+            <span class="text-[#8E8A84]">Haley</span>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 flex flex-col justify-between space-y-4">
+          <span class="text-[10px] font-mono px-2 py-1 rounded bg-[#1C1C1C] text-[#D6D1C7] w-fit">FIRST TATTOO</span>
+          <p class="font-['Cormorant_Garamond'] text-lg italic text-[#F1EDE5] leading-relaxed">
+            "Was terrified for my first piece. The guys at Inkstinct made me feel like family the second I walked in the door. Let me take breathers whenever needed and lines are razor straight."
+          </p>
+          <div class="pt-4 border-t border-[#F1EDE5]/10 text-xs font-mono flex justify-between">
+            <span class="text-[#F1EDE5] font-semibold">Devon K.</span>
+            <span class="text-[#8E8A84]">Carlos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. FAQ ACCORDION -->
+  <section class="py-24 bg-[#0E0E0E] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+          <span>Clarity & Policies</span>
+        </div>
+        <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+          Frequently Asked Questions
+        </h2>
+        <p class="mt-4 text-[#8E8A84] text-sm sm:text-base leading-relaxed">
+          Straightforward answers on walk-ins, consultation deposits, age policies, and appointment preparation.
+        </p>
+      </div>
+
+      <div id="faq-container" class="space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. LOCATION, INTERACTIVE MAP & CONTACT -->
+  <section id="location" class="py-24 bg-[#0B0B0B] border-b border-[#F1EDE5]/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A82424] mb-3">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              <span>South Indianapolis Destination</span>
+            </div>
+            <h2 class="font-['Syne'] font-extrabold text-4xl sm:text-5xl text-[#F1EDE5] uppercase tracking-tight">
+              Visit The Studio
+            </h2>
+            <p class="mt-3 text-sm text-[#8E8A84]">
+              8305 US 31 S, Indianapolis, IN 46227. Convenient parking directly in front of the studio.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-lg bg-[#141414] border border-[#F1EDE5]/10 space-y-4 font-mono text-xs">
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-[#A82424] shrink-0 mt-0.5"></i>
+              <div>
+                <span class="text-[#8E8A84] block text-[10px] uppercase">Address:</span>
+                <span class="text-sm font-['Syne'] font-bold text-[#F1EDE5] block mt-0.5">INKSTINCT TATTOO</span>
+                <span class="text-[#D6D1C7]">8305 US 31 S, Indianapolis, IN 46227</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 pt-3 border-t border-[#F1EDE5]/10">
+              <i data-lucide="phone" class="w-4 h-4 text-[#A82424] shrink-0"></i>
+              <div>
+                <span class="text-[#8E8A84] block text-[10px] uppercase">Studio Telephone:</span>
+                <a href="tel:4633283180" class="text-[#F1EDE5] font-bold text-sm hover:text-[#A82424]">(463) 328-3180</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 pt-3 border-t border-[#F1EDE5]/10">
+              <i data-lucide="clock" class="w-4 h-4 text-[#A82424] shrink-0 mt-0.5"></i>
+              <div>
+                <span class="text-[#8E8A84] block text-[10px] uppercase">Studio Hours:</span>
+                <div class="text-[#D6D1C7] text-xs space-y-1 mt-1">
+                  <div class="flex justify-between gap-6"><span>Tuesday – Saturday:</span><span class="text-[#F1EDE5] font-semibold">12:00 PM – 8:00 PM</span></div>
+                  <div class="flex justify-between gap-6"><span>Sunday – Monday:</span><span class="text-[#8E8A84]">Walk-Ins & Appts</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <a href="https://maps.google.com/?q=8305+US+31+S+Indianapolis+IN+46227" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded bg-[#A82424] hover:bg-[#C42B2B] text-[#F1EDE5] font-mono text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#A82424]/20">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span>Get Directions</span>
+            </a>
+            <a href="tel:4633283180" class="py-3.5 px-4 rounded bg-[#1C1C1C] hover:bg-[#282828] border border-[#F1EDE5]/15 text-[#F1EDE5] font-mono text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-[#A82424]"></i>
+              <span>Call Shop</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-xl bg-[#141414] border border-[#F1EDE5]/15 overflow-hidden shadow-2xl relative">
+            <div class="relative aspect-[16/11] bg-[#0E0E0E] flex items-center justify-center overflow-hidden">
+              <svg class="w-full h-full opacity-35" viewBox="0 0 800 500" fill="none">
+                <path d="M 50 150 Q 250 100 450 200 T 750 350" stroke="#333" stroke-width="4" />
+                <path d="M 100 450 L 350 200 L 700 100" stroke="#262626" stroke-width="3" />
+                <path d="M 400 0 L 400 500" stroke="#3A3A3A" stroke-width="6" stroke-dasharray="10 5" />
+                <text x="415" y="60" fill="#666" font-size="14" font-family="monospace">US 31 SOUTH (INDY)</text>
+                <text x="415" y="460" fill="#666" font-size="14" font-family="monospace">SOUTHPORT / GREENWOOD</text>
+                <circle cx="400" cy="250" r="14" fill="#A82424" fill-opacity="0.4" />
+                <circle cx="400" cy="250" r="6" fill="#A82424" />
+              </svg>
+
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-4 rounded-lg bg-[#0B0B0B]/95 border border-[#A82424] shadow-2xl text-center max-w-xs backdrop-blur-md">
+                <div class="w-8 h-8 rounded-full bg-[#A82424]/20 border border-[#A82424] text-[#A82424] mx-auto flex items-center justify-center mb-2">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <h4 class="font-['Syne'] font-extrabold text-sm text-[#F1EDE5]">INKSTINCT TATTOO</h4>
+                <p class="text-[11px] font-mono text-[#D6D1C7] mt-1">8305 US 31 S, Indianapolis</p>
+                <a href="https://maps.google.com/?q=8305+US+31+S+Indianapolis+IN+46227" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] font-mono text-[#A82424] hover:underline mt-2">
+                  <span>Open in Google Maps</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+            <div class="p-4 bg-[#181818] border-t border-[#F1EDE5]/10 flex justify-between text-xs font-mono text-[#8E8A84]">
+              <span>Free Parking Directly in Front</span>
+              <button onclick="openBookingModal()" class="text-[#A82424] hover:underline font-semibold">Book Consultation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#080808] text-[#F1EDE5] border-t border-[#F1EDE5]/15 pt-16 pb-24 lg:pb-16 font-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#F1EDE5]/10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-[#181818] border border-[#F1EDE5]/20 flex items-center justify-center font-['Syne'] font-extrabold text-sm text-[#F1EDE5]">IK</div>
+            <span class="font-['Syne'] font-extrabold text-xl tracking-wider text-[#F1EDE5]">INKSTINCT TATTOO</span>
+          </div>
+          <p class="text-xs text-[#8E8A84] leading-relaxed">
+            South Indianapolis destination for custom tattoos, fine line precision, and sterile body piercings.
+          </p>
+          <div class="text-xs font-mono text-[#D6D1C7] space-y-1">
+            <p>8305 US 31 S, Indianapolis, IN 46227</p>
+            <p><a href="tel:4633283180" class="hover:text-[#A82424]">(463) 328-3180</a></p>
+          </div>
+        </div>
+
+        <div class="space-y-3 font-mono text-xs">
+          <span class="text-[#A82424] uppercase tracking-widest text-[11px] font-bold block">Navigation</span>
+          <ul class="space-y-2 text-[#8E8A84]">
+            <li><a href="#work" class="hover:text-[#F1EDE5]">Portfolio Work</a></li>
+            <li><a href="#artists" class="hover:text-[#F1EDE5]">Artists Roster</a></li>
+            <li><a href="#match" class="hover:text-[#F1EDE5]">Matchmaker</a></li>
+            <li><a href="#services" class="hover:text-[#F1EDE5]">Services</a></li>
+            <li><a href="#piercings" class="hover:text-[#F1EDE5]">Piercings</a></li>
+            <li><a href="#aftercare" class="hover:text-[#F1EDE5]">Aftercare</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 font-mono text-xs">
+          <span class="text-[#A82424] uppercase tracking-widest text-[11px] font-bold block">Indianapolis Hubs</span>
+          <ul class="space-y-2 text-[#8E8A84]">
+            <li><a href="#work" class="hover:text-[#F1EDE5]">Tattoo Shop Indianapolis</a></li>
+            <li><a href="#services" class="hover:text-[#F1EDE5]">Custom Tattoos South Indy</a></li>
+            <li><a href="#piercings" class="hover:text-[#F1EDE5]">Body Piercing Indianapolis</a></li>
+            <li><a href="#location" class="hover:text-[#F1EDE5]">Walk-In Tattoos Indy</a></li>
+            <li><a href="#work" class="hover:text-[#F1EDE5]">Black & Grey Realism</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 font-mono text-xs">
+          <span class="text-[#A82424] uppercase tracking-widest text-[11px] font-bold block">Studio Hours</span>
+          <div class="text-[#8E8A84] space-y-1 text-[11px]">
+            <div>Tue – Sat: 12:00 PM – 8:00 PM</div>
+            <div>Sun – Mon: Walk-Ins & Appts</div>
+          </div>
+          <div class="pt-2 text-[10px] text-green-400">
+            ✓ Indiana Health Dept. Compliant
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#8E8A84]">
+        <p>© <span id="year">2026</span> INKSTINCT TATTOO. 8305 US 31 S, Indianapolis, IN.</p>
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="text-[#F1EDE5] hover:text-[#A82424]">Back to Top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 17. MOBILE STICKY QUICK ACTION BAR -->
+  <aside class="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-[#0B0B0B]/95 backdrop-blur-lg border-t border-[#F1EDE5]/15 px-4 py-2.5 shadow-2xl" aria-label="Quick Actions">
+    <div class="grid grid-cols-3 gap-2 max-w-md mx-auto">
+      <a href="tel:4633283180" class="flex flex-col items-center justify-center min-h-[44px] py-2 px-1 rounded bg-[#161616] border border-[#F1EDE5]/10 text-[#F1EDE5] active:scale-95">
+        <i data-lucide="phone" class="w-4 h-4 text-[#A82424] mb-0.5"></i>
+        <span class="text-[10px] font-mono uppercase font-semibold">Call Shop</span>
+      </a>
+      <a href="https://maps.google.com/?q=8305+US+31+S+Indianapolis+IN+46227" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center min-h-[44px] py-2 px-1 rounded bg-[#161616] border border-[#F1EDE5]/10 text-[#F1EDE5] active:scale-95">
+        <i data-lucide="navigation" class="w-4 h-4 text-[#A82424] mb-0.5"></i>
+        <span class="text-[10px] font-mono uppercase font-semibold">Directions</span>
+      </a>
+      <button onclick="openBookingModal()" class="flex flex-col items-center justify-center min-h-[44px] py-2 px-1 rounded bg-[#A82424] text-[#F1EDE5] active:scale-95 shadow-md shadow-[#A82424]/30">
+        <i data-lucide="calendar" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[10px] font-mono uppercase font-bold">Book In</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODALS CONTAINER -->
+
+  <!-- A. LIGHTBOX MODAL -->
+  <div id="lightbox-modal" hidden class="fixed inset-0 z-50 bg-[#0B0B0B]/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 md:p-10">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-[#1A1A1A] text-[#F1EDE5] flex items-center justify-center z-50">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <div onclick="event.stopPropagation()" class="max-w-5xl w-full bg-[#121212] border border-[#F1EDE5]/20 rounded-lg overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[90vh]">
+      <div class="md:col-span-7 bg-[#080808] relative flex items-center justify-center overflow-hidden min-h-[350px]">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain max-h-[70vh]">
+      </div>
+      <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[85vh]">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span id="lightbox-cat" class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded bg-[#A82424]/20 border border-[#A82424]/40 text-[#F1EDE5]"></span>
+            <span id="lightbox-tone" class="text-[10px] font-mono text-[#8E8A84]"></span>
+          </div>
+          <h3 id="lightbox-title" class="font-['Syne'] font-extrabold text-2xl text-[#F1EDE5]"></h3>
+          <div class="py-3 border-y border-[#F1EDE5]/10 space-y-2 text-xs font-mono">
+            <div class="flex justify-between"><span class="text-[#8E8A84]">Artist:</span><span id="lightbox-artist" class="text-[#F1EDE5] font-semibold"></span></div>
+            <div class="flex justify-between"><span class="text-[#8E8A84]">Placement:</span><span id="lightbox-placement" class="text-[#F1EDE5]"></span></div>
+          </div>
+          <p id="lightbox-desc" class="text-xs text-[#B3AFA8] leading-relaxed"></p>
+
+          <!-- GPT 2.5 Prompt Details Box -->
+          <div class="pt-2">
+            <button onclick="togglePromptBox()" class="text-[11px] font-mono text-[#A82424] hover:underline flex items-center gap-1">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>View GPT 2.5 Reference Prompt</span>
+            </button>
+            <div id="lightbox-prompt-box" hidden class="mt-2 p-3 rounded bg-[#0A0A0A] border border-[#F1EDE5]/10 text-[10px] font-mono text-[#8E8A84]">
+              <span class="text-[#F1EDE5] block mb-1">Asset Generation Prompt:</span>
+              <span id="lightbox-prompt-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-[#F1EDE5]/10 mt-6">
+          <button id="lightbox-inquire-btn" class="w-full py-3.5 bg-[#A82424] hover:bg-[#C42B2B] text-[#F1EDE5] text-xs font-mono uppercase tracking-widest font-semibold rounded">
+            Request Similar Piece
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. BOOKING & CONSULTATION MODAL -->
+  <div id="booking-modal" hidden class="fixed inset-0 z-50 bg-[#0B0B0B]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="max-w-3xl w-full bg-[#141414] border border-[#F1EDE5]/20 rounded-xl overflow-hidden shadow-2xl relative my-8">
+      <div class="p-6 bg-[#181818] border-b border-[#F1EDE5]/10 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-[#A82424] block mb-1">Studio Intake System</span>
+          <h3 class="font-['Syne'] font-extrabold text-xl sm:text-2xl text-[#F1EDE5]">Request Tattoo Consultation</h3>
+        </div>
+        <button onclick="closeBookingModal()" class="w-8 h-8 rounded bg-[#222222] text-[#8E8A84] hover:text-[#F1EDE5] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 max-h-[75vh] overflow-y-auto">
+        <form id="consultation-form" onsubmit="handleConsultationSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Full Name *</label>
+              <input id="form-name" type="text" required placeholder="Marcus Vance" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Phone Number *</label>
+              <input id="form-phone" type="tel" required placeholder="(317) 555-0199" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Email Address *</label>
+              <input id="form-email" type="email" required placeholder="marcus@example.com" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Preferred Contact</label>
+              <select id="form-contact" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+                <option value="Text">Text Message (SMS)</option>
+                <option value="Phone">Phone Call</option>
+                <option value="Email">Email</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Tattoo Style</label>
+              <select id="form-style" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+                <option value="Black & Grey Realism">Black & Grey Realism</option>
+                <option value="Color Neo-Traditional">Color Neo-Traditional</option>
+                <option value="Fine Line / Single Needle">Fine Line / Single Needle</option>
+                <option value="American Traditional">American Traditional</option>
+                <option value="Dark Lettering & Script">Dark Lettering & Script</option>
+                <option value="Curated Piercing Setup">Curated Piercing Setup</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Artist Preference</label>
+              <select id="form-artist" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+                <option value="No Preference">No Preference (Recommend Specialist)</option>
+                <option value="Dre / Andre">Dre / Andre (Realism)</option>
+                <option value="Carlos">Carlos (Neo-Traditional)</option>
+                <option value="Damian">Damian (Lettering/Script)</option>
+                <option value="Haley">Haley (Fine Line/Piercing)</option>
+                <option value="Cheeto / Cheetoh">Cheeto / Cheetoh (Traditional)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Body Placement</label>
+              <input id="form-placement" type="text" placeholder="e.g. Forearm, Calf" value="Outer Forearm" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Concept Description</label>
+            <textarea id="form-concept" rows="3" placeholder="Describe motifs, scale, emotional meaning, or references..." class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono"></textarea>
+          </div>
+
+          <!-- Reference Images Dropzone Simulation -->
+          <div>
+            <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Upload Reference Inspiration (Up to 4)</label>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="aspect-square rounded bg-[#0E0E0E] border border-[#F1EDE5]/20 overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=300&q=80" alt="Reference 1" class="w-full h-full object-cover">
+              </div>
+              <div class="aspect-square rounded bg-[#0E0E0E] border border-[#F1EDE5]/20 overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=300&q=80" alt="Reference 2" class="w-full h-full object-cover">
+              </div>
+              <div class="aspect-square rounded border-2 border-dashed border-[#F1EDE5]/20 flex flex-col items-center justify-center text-[10px] font-mono text-[#8E8A84] p-1 text-center">
+                <i data-lucide="upload" class="w-4 h-4 text-[#A82424] mb-1"></i>
+                <span>Add Ref</span>
+              </div>
+              <div class="aspect-square rounded border-2 border-dashed border-[#F1EDE5]/20 flex flex-col items-center justify-center text-[10px] font-mono text-[#8E8A84] p-1 text-center">
+                <i data-lucide="upload" class="w-4 h-4 text-[#A82424] mb-1"></i>
+                <span>Add Ref</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded bg-[#161616] text-[11px] font-mono text-[#8E8A84]">
+            Notice: Valid government photo ID (18+) required for all tattoos in accordance with Indiana code. No sensitive ID is collected over this form.
+          </div>
+
+          <label class="flex items-start gap-2.5 cursor-pointer text-xs font-mono text-[#B3AFA8] pt-1">
+            <input type="checkbox" required class="mt-0.5">
+            <span>I understand that custom appointments require an artist deposit to confirm chair time.</span>
+          </label>
+
+          <button type="submit" class="w-full py-3.5 bg-[#A82424] hover:bg-[#C42B2B] text-[#F1EDE5] font-mono text-xs uppercase tracking-widest font-semibold rounded mt-4">
+            Submit Consultation Request
+          </button>
+        </form>
+
+        <!-- Success view -->
+        <div id="booking-success-view" hidden class="text-center py-8 space-y-4">
+          <div class="w-14 h-14 rounded-full bg-green-500/20 text-green-400 mx-auto flex items-center justify-center">
+            <i data-lucide="check" class="w-8 h-8"></i>
+          </div>
+          <h4 class="font-['Syne'] font-extrabold text-2xl text-[#F1EDE5]">Consultation Request Logged</h4>
+          <p class="text-xs font-mono text-[#8E8A84]">Reference Lead ID: <strong id="success-ref-code" class="text-[#F1EDE5]"></strong></p>
+          <p class="text-xs text-[#D6D1C7] max-w-md mx-auto">
+            Your intake has been routed into our studio queue. We will text or call you within 24–48 hours to confirm stencil consultation and deposit.
+          </p>
+          <button onclick="closeBookingModal()" class="px-6 py-2.5 rounded bg-[#A82424] text-xs font-mono uppercase text-[#F1EDE5]">Return to Studio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. AI TATTOO CONCIERGE (IDEA ASSIST) MODAL -->
+  <div id="ai-assist-modal" hidden class="fixed inset-0 z-50 bg-[#0B0B0B]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="max-w-2xl w-full bg-[#141414] border border-[#F1EDE5]/20 rounded-xl overflow-hidden shadow-2xl relative my-8">
+      <div class="p-6 bg-[#181818] border-b border-[#F1EDE5]/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-[#A82424]/20 border border-[#A82424]/40 flex items-center justify-center text-[#A82424]">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-['Syne'] font-extrabold text-lg text-[#F1EDE5]">INKSTINCT IDEA ASSIST AI</h3>
+            <p class="text-[11px] font-mono text-[#8E8A84]">Conversational Project Brief Assistant</p>
+          </div>
+        </div>
+        <button onclick="closeAiAssistModal()" class="w-8 h-8 rounded bg-[#222222] text-[#8E8A84] hover:text-[#F1EDE5] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="bg-[#1C1616] px-6 py-2 border-b border-[#A82424]/20 text-[10px] font-mono text-[#E5A0A0]">
+        Notice: AI does not diagnose skin conditions or generate binding quotes. All pricing is confirmed with your artist.
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-[#D6D1C7] mb-1">What concept or story are you imagining?</label>
+          <textarea id="ai-concept" rows="3" placeholder="e.g., A Japanese dragon winding through cherry blossoms and smoke..." class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Placement</label>
+            <input id="ai-placement" type="text" placeholder="e.g., Forearm, Back" value="Outer Forearm" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Approx. Size</label>
+            <select id="ai-size" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+              <option value="Medium (4 - 7 inches)">Medium (4 - 7 inches)</option>
+              <option value="Small (1 - 3 inches)">Small (1 - 3 inches)</option>
+              <option value="Large (8+ inches / Sleeve)">Large (8+ inches / Sleeve)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Color Palette</label>
+            <select id="ai-tone" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+              <option value="Black & Grey">Black & Grey</option>
+              <option value="Full Color">Full Color</option>
+              <option value="Unsure">Unsure</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-[#D6D1C7] mb-1">Artist Preference</label>
+            <select id="ai-artist" class="w-full p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/15 text-[#F1EDE5] text-xs font-mono">
+              <option value="No Preference">No Preference</option>
+              <option value="Dre / Andre">Dre / Andre</option>
+              <option value="Carlos">Carlos</option>
+              <option value="Damian">Damian</option>
+              <option value="Haley">Haley</option>
+              <option value="Cheeto / Cheetoh">Cheeto / Cheetoh</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="handleGenerateBrief()" class="w-full py-3.5 bg-[#A82424] hover:bg-[#C42B2B] text-[#F1EDE5] font-mono text-xs uppercase tracking-wider font-semibold rounded mt-2">
+          Compile & Send Brief to Intake
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- D. OWNER CMS PORTAL MODAL -->
+  <div id="owner-cms-modal" hidden class="fixed inset-0 z-50 bg-[#0B0B0B]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="max-w-3xl w-full bg-[#141414] border border-[#F1EDE5]/20 rounded-xl overflow-hidden shadow-2xl relative my-8">
+      <div class="p-6 bg-[#181818] border-b border-[#F1EDE5]/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shield" class="w-5 h-5 text-[#A82424]"></i>
+          <h3 class="font-['Syne'] font-extrabold text-xl text-[#F1EDE5]">Studio Owner Management Portal</h3>
+        </div>
+        <button onclick="closeOwnerCmsModal()" class="w-8 h-8 rounded bg-[#222222] text-[#8E8A84] hover:text-[#F1EDE5] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 max-h-[70vh] overflow-y-auto">
+        <!-- Walk In Toggle -->
+        <div class="p-4 rounded bg-[#0E0E0E] border border-[#F1EDE5]/10 flex items-center justify-between">
+          <div>
+            <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5]">Studio Walk-In Light</h4>
+            <p class="text-xs font-mono text-[#8E8A84]">Controls live website broadcast pill and map status</p>
+          </div>
+          <button id="cms-walkin-toggle" onclick="toggleCmsWalkIn()" class="px-4 py-2 rounded bg-green-500/20 text-green-400 border border-green-500/40 text-xs font-mono font-bold">
+            OPEN TODAY
+          </button>
+        </div>
+
+        <!-- Leads List -->
+        <div>
+          <h4 class="font-['Syne'] font-bold text-base text-[#F1EDE5] mb-2">Captured Consultation Leads</h4>
+          <div id="cms-leads-list" class="space-y-2 text-xs font-mono">
+            <!-- Dynamic leads -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DATA & INTERACTIVE LOGIC SCRIPT -->
+<script>
+  // Portfolio Master Data
+  const PORTFOLIO_ITEMS = [
+    {
+      id: 'bg-1',
+      title: 'Mythic Chronos & Marble Realism',
+      category: 'Black & Grey',
+      artist: 'Dre / Andre',
+      placement: 'Outer Forearm',
+      tone: 'Black & Grey',
+      imageUrl: 'https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=800&q=80',
+      description: 'High-contrast micro-sculpture realism featuring ancient Greek marble bust textures and deep chiaroscuro shadow gradients.',
+      prompt: 'Cinematic photograph of a healed hyper-realistic black and grey tattoo of a Greek marble statue on forearm. Deep carbon black ink, smooth wash shading. Shot on Leica M11.'
+    },
+    {
+      id: 'fine-1',
+      title: 'Constellation & Micro Wildflowers',
+      category: 'Fine Line',
+      artist: 'Haley',
+      placement: 'Inner Forearm',
+      tone: 'Black & Grey',
+      imageUrl: 'https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=800&q=80',
+      description: 'Delicate single-needle botanical composition featuring chamomile and celestial geometry with 1-round liner precision.',
+      prompt: 'Delicate single-needle fine line floral tattoo on inner forearm. Micro-realism, soft natural skin lighting, editorial gallery aesthetics.'
+    },
+    {
+      id: 'neo-1',
+      title: 'Japanese Oni & Crimson Peony',
+      category: 'Color',
+      artist: 'Carlos',
+      placement: 'Thigh / Leg',
+      tone: 'Full Color',
+      imageUrl: 'https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=800&q=80',
+      description: 'Saturated crimson and ochre pigments with heavy linework and rich Japanese woodblock styling.',
+      prompt: 'Editorial photo of a vibrant Japanese neo-traditional tattoo on thigh. Crimson red demon Oni mask with golden chrysanthemums.'
+    },
+    {
+      id: 'trad-1',
+      title: 'South Indy Panther & Dagger',
+      category: 'Traditional',
+      artist: 'Cheeto / Cheetoh',
+      placement: 'Bicep',
+      tone: 'Full Color',
+      imageUrl: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80',
+      description: 'Iconic American Traditional executed with 14-gauge needles, solid color blocks, and sharp dagger steel.',
+      prompt: 'Classic American traditional tattoo on bicep of a snarling black panther head pierced by a stainless steel dagger.'
+    },
+    {
+      id: 'let-1',
+      title: 'Custom Chicano Calligraphy Script',
+      category: 'Lettering',
+      artist: 'Damian',
+      placement: 'Chest / Collarbone',
+      tone: 'Black & Grey',
+      imageUrl: 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=800&q=80',
+      description: 'Freehand filigree and West Coast chicano script customized specifically to anatomical bone contours.',
+      prompt: 'Hand-drawn custom gothic chicano script tattoo arched across the collarbone. Elegant flourishes, sharp drop shadows.'
+    },
+    {
+      id: 'pierce-1',
+      title: 'Curated Titanium Septum & Nostril',
+      category: 'Piercing',
+      artist: 'Haley',
+      placement: 'Nose / Facial',
+      tone: 'Sterile Titanium',
+      imageUrl: 'https://images.unsplash.com/photo-1570158268183-d296b2892211?auto=format&fit=crop&w=800&q=80',
+      description: 'Precision needle piercing styled with mirror-polished ASTM F-136 implant-grade titanium seam rings.',
+      prompt: 'High fashion macro shot of ear and facial piercing, titanium and white opal jewelry, luxury jewelry editorial.'
+    }
+  ];
+
+  // Artists Data
+  const ARTISTS_DATA = [
+    {
+      id: 'dre',
+      name: 'Dre / Andre',
+      handle: 'ARTIST 01',
+      role: 'Senior Tattoo Artist',
+      specialties: ['Black & Grey Realism', 'Dark Surrealism', 'Sleeves'],
+      exp: '9+ Years',
+      days: 'Tue – Sat',
+      status: 'Open for Consultations',
+      portrait: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=800&q=80',
+      bio: 'High-contrast black & grey realism, depth, and patient, collaborative consultation sessions.'
+    },
+    {
+      id: 'carlos',
+      name: 'Carlos',
+      handle: 'ARTIST 02',
+      role: 'Custom Tattoo Artist',
+      specialties: ['Color Neo-Traditional', 'Illustrative Botanicals', 'Cover-Ups'],
+      exp: '7+ Years',
+      days: 'Wed – Sun',
+      status: 'Open for Consultations',
+      portrait: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80',
+      bio: 'Celebrated for vivid ink saturation and bold lines that hold up for decades.'
+    },
+    {
+      id: 'damian',
+      name: 'Damian',
+      handle: 'ARTIST 03',
+      role: 'Tattoo Specialist',
+      specialties: ['Dark Lettering & Script', 'Geometric Blackwork', 'Fine Line'],
+      exp: '6+ Years',
+      days: 'Tue – Sat',
+      status: 'Walk-Ins Welcome',
+      portrait: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
+      bio: 'Precision-first artist focused on custom gothic and calligraphic typography.'
+    },
+    {
+      id: 'haley',
+      name: 'Haley',
+      handle: 'ARTIST 04',
+      role: 'Fine Line & Piercing',
+      specialties: ['Fine Line Botanicals', 'Single Needle', 'Body Piercing'],
+      exp: '5+ Years',
+      days: 'Mon – Sat',
+      status: 'Open for Consultations',
+      portrait: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+      bio: 'Specializing in delicate botanical flora and anatomically mapped body piercings.'
+    },
+    {
+      id: 'cheeto',
+      name: 'Cheeto / Cheetoh',
+      handle: 'ARTIST 05',
+      role: 'Traditional & Flash Master',
+      specialties: ['American Traditional', 'Same-Day Walk-Ins', 'Bold Color'],
+      exp: '8+ Years',
+      days: 'Tue – Sun',
+      status: 'Walk-Ins Welcome',
+      portrait: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80',
+      bio: 'South Indy favorite for swift walk-ins, heavy black outlines, and friendly demeanor.'
+    }
+  ];
+
+  // FAQ Data
+  const FAQ_DATA = [
+    { q: 'Do you accept walk-ins?', a: 'Yes! Walk-ins are welcomed daily for both tattoos and piercings, subject to artist chair availability. Call (463) 328-3180 for immediate chair status.' },
+    { q: 'How do I book a custom consultation?', a: 'Fill out our online consultation form or use the AI Idea Assist to formulate a project brief. We will reach out within 24–48 hours to schedule your session.' },
+    { q: 'How much does a tattoo cost?', a: 'Small flash pieces are priced at flat rates, while multi-session custom projects are priced at custom hourly shop rates. Exact quotes are given directly by your artist during consultation.' },
+    { q: 'Do I need a deposit?', a: 'Yes. Custom appointments require a non-refundable deposit to secure calendar chair time and allow your artist to dedicate hours to custom drawing. It is credited toward your final session balance.' },
+    { q: 'What is the age requirement for tattoos and piercings in Indiana?', a: 'In compliance with Indiana state regulations, you must be at least 18 years of age with valid government photo ID for tattoos. Minors for piercings require parent/guardian documentation.' }
+  ];
+
+  // State
+  let currentFilter = 'All';
+  let capturedLeads = [
+    { id: 'INK-9014', name: 'Marcus Vance', artist: 'Dre / Andre', style: 'Black & Grey Realism', date: 'Just Now' }
+  ];
+  let walkInsOpen = true;
+  let audioContext = null;
+  let audioOsc = null;
+  let audioGain = null;
+  let audioPlaying = false;
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    renderCategories();
+    renderPortfolioGrid();
+    renderArtists();
+    renderMatchmaker();
+    renderFaq();
+    renderCmsLeads();
+
+    // Keyboard accessibility for modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeBookingModal();
+        closeAiAssistModal();
+        closeOwnerCmsModal();
+      }
+    });
+  });
+
+  // Category rendering
+  function renderCategories() {
+    const cats = ['All', 'Black & Grey', 'Color', 'Fine Line', 'Traditional', 'Lettering', 'Piercing'];
+    const container = document.getElementById('category-pills');
+    container.innerHTML = cats.map(c => `
+      <button onclick="setCategoryFilter('${c}')" class="px-4 py-2 rounded text-xs font-mono uppercase tracking-wider transition-all ${currentFilter === c ? 'bg-[#F1EDE5] text-[#0B0B0B] font-bold' : 'bg-[#141414] text-[#8E8A84] hover:text-[#F1EDE5] border border-[#F1EDE5]/10'}">
+        ${c}
+      </button>
+    `).join('');
+  }
+
+  function setCategoryFilter(c) {
+    currentFilter = c;
+    renderCategories();
+    renderPortfolioGrid();
+  }
+
+  function handlePortfolioSearch(val) {
+    const q = val.toLowerCase().trim();
+    const items = PORTFOLIO_ITEMS.filter(item => {
+      const catMatch = currentFilter === 'All' || item.category === currentFilter;
+      const searchMatch = !q || item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.artist.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+      return catMatch && searchMatch;
+    });
+    renderCustomGrid(items);
+  }
+
+  function setSearchFilter(val) {
+    const input = document.getElementById('portfolio-search-input');
+    input.value = val;
+    handlePortfolioSearch(val);
+  }
+
+  function renderPortfolioGrid() {
+    const filtered = PORTFOLIO_ITEMS.filter(item => currentFilter === 'All' || item.category === currentFilter);
+    renderCustomGrid(filtered);
+  }
+
+  function renderCustomGrid(items) {
+    const grid = document.getElementById('portfolio-grid');
+    if (items.length === 0) {
+      grid.innerHTML = '<div class="col-span-3 text-center py-12 text-xs font-mono text-[#8E8A84]">No pieces matched your search criteria.</div>';
+      return;
+    }
+    grid.innerHTML = items.map(item => `
+      <div onclick="openLightbox('${item.id}')" class="group relative aspect-[4/5] rounded bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden cursor-pointer hover:border-[#A82424] transition-all">
+        <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover filter contrast-110 brightness-90 group-hover:scale-104 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/30 to-transparent opacity-85"></div>
+        <div class="absolute top-4 left-4 right-4 flex justify-between text-[10px] font-mono">
+          <span class="px-2 py-1 rounded bg-[#0B0B0B]/85 text-[#F1EDE5]">${item.category}</span>
+          <span class="text-[#8E8A84] bg-[#0B0B0B]/85 px-2 py-1 rounded">${item.placement}</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <span class="text-[11px] font-mono uppercase text-[#A82424] block">Artist: ${item.artist}</span>
+          <h3 class="font-['Syne'] font-bold text-lg text-[#F1EDE5] leading-snug">${item.title}</h3>
+          <span class="text-[11px] font-mono text-[#8E8A84] mt-2 block group-hover:text-[#F1EDE5]">View Work →</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Artists rendering
+  function renderArtists() {
+    const container = document.getElementById('artists-grid');
+    container.innerHTML = ARTISTS_DATA.map(a => `
+      <div class="rounded bg-[#141414] border border-[#F1EDE5]/10 overflow-hidden flex flex-col justify-between hover:border-[#A82424] transition-all">
+        <div>
+          <div class="aspect-[4/5] relative overflow-hidden bg-[#0A0A0A]">
+            <img src="${a.portrait}" alt="${a.name}" class="w-full h-full object-cover filter grayscale contrast-125 hover:grayscale-0 transition-all duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent opacity-90"></div>
+            <div class="absolute top-4 left-4 right-4 flex justify-between text-[10px] font-mono">
+              <span class="px-2 py-1 rounded bg-[#0B0B0B]/90 font-bold">${a.handle}</span>
+              <span class="px-2 py-0.5 rounded border border-green-500/30 text-green-400 bg-green-500/10">${a.status}</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-xs font-mono text-[#A82424] uppercase">${a.role}</span>
+              <h3 class="font-['Syne'] font-extrabold text-2xl text-[#F1EDE5]">${a.name}</h3>
+            </div>
+          </div>
+          <div class="p-6 space-y-3">
+            <p class="text-xs text-[#B3AFA8] leading-relaxed">${a.bio}</p>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              ${a.specialties.map(s => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1C1C1C] text-[#D6D1C7]">${s}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="p-6 pt-0">
+          <button onclick="openBookingModal({ preferredArtist: '${a.name}', style: '${a.specialties[0]}' })" class="w-full py-3 bg-[#1C1C1C] hover:bg-[#A82424] text-[#F1EDE5] text-xs font-mono uppercase tracking-wider font-semibold rounded transition-colors">
+            Consult with ${a.name.split('/')[0].trim()}
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Matchmaker
+  function renderMatchmaker() {
+    const container = document.getElementById('matchmaker-container');
+    container.innerHTML = `
+      <div class="space-y-6">
+        <div>
+          <label class="block text-xs font-mono text-[#F1EDE5] uppercase mb-2 font-semibold">01. What aesthetic do you prefer?</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+            <button onclick="matchArtist('Black & Grey Realism', 'Dre / Andre')" class="p-3 rounded bg-[#111] hover:bg-[#1C1C1C] border border-[#F1EDE5]/10 text-left">Black & Grey Realism</button>
+            <button onclick="matchArtist('Color Neo-Traditional', 'Carlos')" class="p-3 rounded bg-[#111] hover:bg-[#1C1C1C] border border-[#F1EDE5]/10 text-left">Color Neo-Traditional</button>
+            <button onclick="matchArtist('Fine Line / Botanicals', 'Haley')" class="p-3 rounded bg-[#111] hover:bg-[#1C1C1C] border border-[#F1EDE5]/10 text-left">Fine Line / Micro</button>
+            <button onclick="matchArtist('American Traditional', 'Cheeto / Cheetoh')" class="p-3 rounded bg-[#111] hover:bg-[#1C1C1C] border border-[#F1EDE5]/10 text-left">American Traditional</button>
+          </div>
+        </div>
+        <div id="match-result-box" hidden class="p-6 rounded bg-[#1A1A1A] border border-[#A82424] space-y-3">
+          <h4 class="font-['Syne'] font-bold text-lg text-[#F1EDE5]" id="match-artist-title"></h4>
+          <p class="text-xs text-[#D6D1C7]" id="match-artist-desc"></p>
+          <button id="match-book-btn" class="px-6 py-2.5 rounded bg-[#A82424] text-xs font-mono uppercase font-semibold text-[#F1EDE5]">
+            Book with this Artist
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function matchArtist(style, artistName) {
+    const box = document.getElementById('match-result-box');
+    box.hidden = false;
+    document.getElementById('match-artist-title').innerText = `Matched Artist: ${artistName} (98% Compatibility)`;
+    document.getElementById('match-artist-desc').innerText = `Specializes in ${style} with verified portfolio mastery in this style.`;
+    const btn = document.getElementById('match-book-btn');
+    btn.onclick = () => openBookingModal({ preferredArtist: artistName, style });
+  }
+
+  // FAQ Rendering
+  function renderFaq() {
+    const container = document.getElementById('faq-container');
+    container.innerHTML = FAQ_DATA.map((item, i) => `
+      <div class="rounded-lg bg-[#141414] border border-[#F1EDE5]/10">
+        <button onclick="toggleFaq(${i})" class="w-full p-5 text-left flex justify-between items-center text-sm sm:text-base font-['Syne'] font-bold text-[#F1EDE5]">
+          <span>${item.q}</span>
+          <span class="text-xs font-mono text-[#A82424]" id="faq-icon-${i}">+</span>
+        </button>
+        <div id="faq-ans-${i}" hidden class="px-5 pb-5 text-xs font-sans text-[#B3AFA8] leading-relaxed border-t border-[#F1EDE5]/5 pt-3">
+          ${item.a}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function toggleFaq(i) {
+    const ans = document.getElementById(`faq-ans-${i}`);
+    const icon = document.getElementById(`faq-icon-${i}`);
+    ans.hidden = !ans.hidden;
+    icon.innerText = ans.hidden ? '+' : '–';
+  }
+
+  // Lightbox
+  function openLightbox(id) {
+    const item = PORTFOLIO_ITEMS.find(p => p.id === id);
+    if (!item) return;
+    document.getElementById('lightbox-img').src = item.imageUrl;
+    document.getElementById('lightbox-cat').innerText = item.category;
+    document.getElementById('lightbox-tone').innerText = item.tone;
+    document.getElementById('lightbox-title').innerText = item.title;
+    document.getElementById('lightbox-artist').innerText = item.artist;
+    document.getElementById('lightbox-placement').innerText = item.placement;
+    document.getElementById('lightbox-desc').innerText = item.description;
+    document.getElementById('lightbox-prompt-text').innerText = item.prompt;
+    document.getElementById('lightbox-inquire-btn').onclick = () => {
+      closeLightbox();
+      openBookingModal({ style: item.category, preferredArtist: item.artist, placement: item.placement, conceptDescription: `Inspired by portfolio piece: ${item.title}` });
+    };
+    document.getElementById('lightbox-modal').hidden = false;
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox-modal').hidden = true;
+  }
+
+  function togglePromptBox() {
+    const box = document.getElementById('lightbox-prompt-box');
+    box.hidden = !box.hidden;
+  }
+
+  // Booking Modal
+  function openBookingModal(prefill) {
+    if (prefill) {
+      if (prefill.style) document.getElementById('form-style').value = prefill.style;
+      if (prefill.preferredArtist) document.getElementById('form-artist').value = prefill.preferredArtist;
+      if (prefill.placement) document.getElementById('form-placement').value = prefill.placement;
+      if (prefill.conceptDescription) document.getElementById('form-concept').value = prefill.conceptDescription;
+    }
+    document.getElementById('consultation-form').hidden = false;
+    document.getElementById('booking-success-view').hidden = true;
+    document.getElementById('booking-modal').hidden = false;
+  }
+
+  function closeBookingModal() {
+    document.getElementById('booking-modal').hidden = true;
+  }
+
+  function handleConsultationSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('form-name').value;
+    const phone = document.getElementById('form-phone').value;
+    const artist = document.getElementById('form-artist').value;
+    const style = document.getElementById('form-style').value;
+    const code = 'INK-' + Math.floor(1000 + Math.random() * 9000);
+
+    capturedLeads.unshift({ id: code, name, artist, style, date: 'Just Now' });
+    renderCmsLeads();
+
+    document.getElementById('consultation-form').hidden = true;
+    document.getElementById('success-ref-code').innerText = code;
+    document.getElementById('booking-success-view').hidden = false;
+
+    try {
+      confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 }, colors: ['#A82424', '#F1EDE5'] });
+    } catch(err) {}
+  }
+
+  // AI Concierge Modal
+  function openAiAssistModal() {
+    document.getElementById('ai-assist-modal').hidden = false;
+  }
+  function closeAiAssistModal() {
+    document.getElementById('ai-assist-modal').hidden = true;
+  }
+  function handleGenerateBrief() {
+    const concept = document.getElementById('ai-concept').value || 'Custom tattoo project';
+    const placement = document.getElementById('ai-placement').value;
+    const size = document.getElementById('ai-size').value;
+    const tone = document.getElementById('ai-tone').value;
+    const artist = document.getElementById('ai-artist').value;
+
+    closeAiAssistModal();
+    openBookingModal({
+      conceptDescription: `[AI Idea Assist Brief] Concept: ${concept} | Scale: ${size} | Palette: ${tone}`,
+      placement: placement,
+      preferredArtist: artist
+    });
+  }
+
+  // Owner CMS Modal
+  function openOwnerCmsModal() {
+    document.getElementById('owner-cms-modal').hidden = false;
+  }
+  function closeOwnerCmsModal() {
+    document.getElementById('owner-cms-modal').hidden = true;
+  }
+  function toggleCmsWalkIn() {
+    walkInsOpen = !walkInsOpen;
+    const btn = document.getElementById('cms-walkin-toggle');
+    const heroText = document.getElementById('walkin-hero-text');
+    const navText = document.getElementById('walkin-nav-text');
+
+    if (walkInsOpen) {
+      btn.innerText = 'OPEN TODAY';
+      btn.className = 'px-4 py-2 rounded bg-green-500/20 text-green-400 border border-green-500/40 text-xs font-mono font-bold';
+      heroText.innerText = 'Walk-Ins Welcome Today';
+      navText.innerText = 'Walk-Ins Welcome Today';
+    } else {
+      btn.innerText = 'FULL / CLOSED';
+      btn.className = 'px-4 py-2 rounded bg-red-500/20 text-red-400 border border-red-500/40 text-xs font-mono font-bold';
+      heroText.innerText = 'Walk-Ins Full for Today';
+      navText.innerText = 'Chairs Full Today';
+    }
+  }
+
+  function renderCmsLeads() {
+    const list = document.getElementById('cms-leads-list');
+    list.innerHTML = capturedLeads.map(l => `
+      <div class="p-3 rounded bg-[#0E0E0E] border border-[#F1EDE5]/10 flex justify-between">
+        <div>
+          <span class="font-bold text-[#F1EDE5]">${l.name}</span>
+          <span class="text-[#8E8A84] block text-[11px]">${l.style} · Artist: ${l.artist}</span>
+        </div>
+        <div class="text-right">
+          <span class="text-[#A82424] font-bold">${l.id}</span>
+          <span class="text-[#8E8A84] block text-[10px]">${l.date}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Aftercare Tabs
+  function switchAftercareTab(tab) {
+    const tattooBtn = document.getElementById('aftercare-tab-tattoo');
+    const pierceBtn = document.getElementById('aftercare-tab-pierce');
+    const tattooContent = document.getElementById('aftercare-content-tattoo');
+    const pierceContent = document.getElementById('aftercare-content-pierce');
+
+    if (tab === 'tattoo') {
+      tattooBtn.className = 'px-4 py-2 rounded bg-[#F1EDE5] text-[#0B0B0B] font-bold';
+      pierceBtn.className = 'px-4 py-2 rounded text-[#8E8A84] hover:text-[#F1EDE5]';
+      tattooContent.hidden = false;
+      pierceContent.hidden = true;
+    } else {
+      pierceBtn.className = 'px-4 py-2 rounded bg-[#F1EDE5] text-[#0B0B0B] font-bold';
+      tattooBtn.className = 'px-4 py-2 rounded text-[#8E8A84] hover:text-[#F1EDE5]';
+      tattooContent.hidden = true;
+      pierceContent.hidden = false;
+    }
+  }
+
+  // Horizontal Scroll
+  function scrollHorizontal(direction) {
+    const track = document.getElementById('horizontal-track');
+    track.scrollBy({ left: direction === 'left' ? -420 : 420, behavior: 'smooth' });
+  }
+
+  // Mobile Menu
+  function toggleMobileMenu() {
+    const drawer = document.getElementById('mobile-menu-drawer');
+    drawer.hidden = !drawer.hidden;
+  }
+
+  // Web Audio Studio Drone Synthesizer
+  function toggleStudioAudio() {
+    const btn = document.getElementById('sound-toggle-btn');
+    const icon = document.getElementById('sound-icon');
+    const text = document.getElementById('sound-text');
+
+    if (audioPlaying) {
+      if (audioGain) {
+        audioGain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.5);
+        setTimeout(() => {
+          audioOsc?.stop();
+          audioContext?.close();
+          audioContext = null;
+        }, 500);
+      }
+      audioPlaying = false;
+      text.innerText = 'Ambience';
+      btn.className = 'hidden sm:flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1.5 rounded bg-[#181818] border border-[#F1EDE5]/10 text-[#8E8A84]';
+    } else {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        audioContext = new AudioCtx();
+        audioOsc = audioContext.createOscillator();
+        audioGain = audioContext.createGain();
+
+        audioOsc.type = 'sine';
+        audioOsc.frequency.setValueAtTime(55, audioContext.currentTime);
+
+        audioGain.gain.setValueAtTime(0.001, audioContext.currentTime);
+        audioGain.gain.exponentialRampToValueAtTime(0.04, audioContext.currentTime + 2);
+
+        audioOsc.connect(audioGain);
+        audioGain.connect(audioContext.destination);
+        audioOsc.start();
+        audioPlaying = true;
+
+        text.innerText = 'Sound On';
+        btn.className = 'hidden sm:flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1.5 rounded bg-[#181818] border border-[#A82424] text-[#A82424]';
+      } catch(e) {
+        audioPlaying = false;
+      }
+    }
+  }
+</script>
+</html>
